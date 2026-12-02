@@ -1,6 +1,7 @@
 import React from 'react';
 import { HeroSlider } from '../components/HeroSlider';
 import { WelcomeSection } from '../components/WelcomeSection';
+import { ClientTrustStrip } from '../components/ClientTrustStrip';
 import { ThreePillars } from '../components/ThreePillars';
 import { ServicesSection } from '../components/ServicesSection';
 import { DeliveryMethodology } from '../components/DeliveryMethodology';
@@ -32,6 +33,9 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* 2. Welcome & Executive Narrative (RC 1946874) */}
       <WelcomeSection onImageClick={onImageClick} />
+
+      {/* 2b. Tier-One Client Trust Strip */}
+      <ClientTrustStrip />
 
       {/* 3. 3 Split Strategic Pillars (Zero Harm, Design & Build, Engineering Health) */}
       <ThreePillars />

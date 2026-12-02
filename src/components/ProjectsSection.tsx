@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Eye, ArrowRight, MapPin, Images } from '@phosphor-icons/react';
+import { Eye, ArrowRight, MapPin, Images, SquaresFour, GridNine } from '@phosphor-icons/react';
 import { PROJECTS } from '../data/topekData';
 import type { ProjectItem } from '../data/topekData';
 
@@ -18,6 +18,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   const projectsList = PROJECTS;
   const [statusFilter, setStatusFilter] = useState<'All' | 'Ongoing' | 'Completed'>('All');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
+  const [viewMode, setViewMode] = useState<'cards' | 'wall'>('cards');
 
   const categories = [
     { key: 'all', label: 'All Sectors' },
@@ -83,7 +84,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             ))}
           </div>
 
-          {/* Category Tabs */}
+          {/* Category Tabs & Gallery View Toggle */}
           <div className="flex flex-wrap items-center gap-2">
             {categories.map((c) => (
               <button
@@ -98,10 +99,69 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                 {c.label}
               </button>
             ))}
+
+            <div className="flex items-center bg-[#F4F6FA] p-1 rounded-lg border border-[#DCE3EF] ml-1">
+              <button
+                type="button"
+                onClick={() => setViewMode('cards')}
+                aria-label="Detailed cards view"
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider cursor-pointer transition-colors ${
+                  viewMode === 'cards' ? 'bg-[#142B78] text-white' : 'text-[#65718A] hover:text-[#071B49]'
+                }`}
+              >
+                <SquaresFour size={13} weight="bold" />
+                <span>Cards</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('wall')}
+                aria-label="Compact photo wall view"
+                className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider cursor-pointer transition-colors ${
+                  viewMode === 'wall' ? 'bg-[#142B78] text-white' : 'text-[#65718A] hover:text-[#071B49]'
+                }`}
+              >
+                <GridNine size={13} weight="bold" />
+                <span>Photo Wall</span>
+              </button>
+            </div>
           </div>
         </div>
 
-        {/* Projects Gallery Grid */}
+        {/* Projects Gallery Grid or Compact Photo Wall */}
+        {viewMode === 'wall' ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {displayedProjects.map((project) => (
+              <div
+                key={project.id}
+                onClick={() => onProjectSelect ? onProjectSelect(project) : onImageClick(project.image, project.title)}
+                className="group relative aspect-4/3 rounded-2xl overflow-hidden bg-[#071B49] border border-[#DCE3EF] hover:border-[#293FAD] shadow-xs hover:shadow-xl cursor-pointer transition-all"
+              >
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover transform group-hover:scale-108 transition-transform duration-500"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#071B49]/95 via-[#071B49]/25 to-transparent"></div>
+                <div className="absolute top-3 inset-x-3 flex items-center justify-between">
+                  <span className={`px-2 py-0.5 rounded text-[9px] font-mono font-bold uppercase ${project.status === 'Ongoing' ? 'bg-[#ED251D] text-white' : 'bg-[#142B78] text-white'}`}>
+                    {project.status}
+                  </span>
+                  {project.galleryImages && project.galleryImages.length > 1 && (
+                    <span className="inline-flex items-center gap-1 bg-[#071B49]/85 text-white text-[10px] font-mono px-2 py-0.5 rounded border border-white/15">
+                      <Images size={11} weight="bold" className="text-[#ED251D]" />
+                      {project.galleryImages.length}
+                    </span>
+                  )}
+                </div>
+                <div className="absolute bottom-3 inset-x-3 text-white">
+                  <span className="text-[9px] font-mono text-blue-200 uppercase block">{project.year}</span>
+                  <h3 className="text-xs font-bold font-heading line-clamp-2 leading-snug mt-0.5">{project.title}</h3>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
           {displayedProjects.map((project) => (
             <div
@@ -196,6 +256,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
             </div>
           ))}
         </div>
+        )}
 
         {limit && (
           <div className="mt-12 text-center">

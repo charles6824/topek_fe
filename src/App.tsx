@@ -137,6 +137,7 @@ function MainApp() {
             element={
               <ServicesPage
                 onSelectDivision={(div) => setSelectedDivision(div)}
+                onProjectSelect={handleProjectSelect}
                 onOpenContact={handleOpenContact}
               />
             }
@@ -157,7 +158,12 @@ function MainApp() {
           />
           <Route
             path="/clients"
-            element={<ClientsPage onOpenContact={handleOpenContact} />}
+            element={
+              <ClientsPage
+                onProjectSelect={handleProjectSelect}
+                onOpenContact={handleOpenContact}
+              />
+            }
           />
           <Route
             path="/news"

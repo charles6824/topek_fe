@@ -678,8 +678,8 @@ export const CLIENTS = [
   { name: 'NIPCO Gas Ltd.', logoText: 'NIPCO GAS', industry: 'Downstream Gas Distribution & Networks' },
   { name: 'A.A. Rano Nigeria Ltd.', logoText: 'A.A. RANO', industry: 'Oil, Gas & Lube Oil Blending' },
   { name: 'Ardagh Glass Packaging', logoText: 'ARDAGH GROUP', industry: 'Global Multinational Manufacturing' },
-  { name: 'Global Earth Ltd.', logoText: 'GLOBAL EARTH', industry: 'Industrial Warehousing & Supply Chain' },
-  { name: 'Lindner Foundation', logoText: 'LINDNER GROUP', industry: 'Institutional Education & Civil Assets' },
+  { name: 'Global Earth Solve Limited', logoText: 'GLOBAL EARTH', industry: 'Industrial Warehousing & Supply Chain' },
+  { name: 'Lindner Education Foundation', logoText: 'LINDNER GROUP', industry: 'Institutional Education & Civil Assets' },
 ];
 
 export const EQUIPMENT_LIST: EquipmentItem[] = [
@@ -791,6 +791,12 @@ export const EQUIPMENT_LIST: EquipmentItem[] = [
 
 export const CERTIFICATIONS: CertificationItem[] = [
   {
+    title: 'Council for the Regulation of Engineering in Nigeria (COREN)',
+    category: 'Engineering Practice Registration',
+    number: 'COREN Corporate Engineering Practice EF.2819',
+    description: 'Full corporate practice permit ensuring all structural blueprints, geotechnical audits, and civil works are supervised by registered Nigerian master engineers.'
+  },
+  {
     title: 'Nigerian Upstream Petroleum Regulatory Commission (NUPRC / DPR)',
     category: 'Federal Regulatory License',
     number: 'NUPRC/OGISP/MAJOR/2024',
@@ -799,26 +805,8 @@ export const CERTIFICATIONS: CertificationItem[] = [
   {
     title: 'Nigerian Petroleum Exchange (NipeX) Joint Qualification System',
     category: 'Oil & Gas Operator Prequalification',
-    number: 'NipeX-JQS Certified Vendor #10892',
+    number: 'NipeX-JQS Registered Vendor #10892',
     description: 'Pre-qualified vendor status for upstream, midstream, and downstream major operator EPCIC civil tenders across Nigeria.'
-  },
-  {
-    title: 'Council for the Regulation of Engineering in Nigeria (COREN)',
-    category: 'Engineering Practice Registration',
-    number: 'COREN Corporate Engineering Practice EF.2819',
-    description: 'Full corporate practice license ensuring all structural blueprints and civil works are supervised by registered Nigerian engineers.'
-  },
-  {
-    title: 'ISO 9001:2015 Quality Management System',
-    category: 'International Standards Organization',
-    number: 'ISO-9001:2015 Certified Framework',
-    description: 'Systematic procedures for quality assurance, procurement verification, material mill certificate testing, and continuous process audit.'
-  },
-  {
-    title: 'ISO 45001:2018 Occupational Health & Safety',
-    category: 'Global Safety Management',
-    number: 'ISO-45001:2018 Certified Framework',
-    description: 'Zero-harm policy implementation, proactive job hazard analysis (JHA), site safety barriers, and over 750,000 LTI-free man-hours.'
   },
   {
     title: 'Nigerian Content Development and Monitoring Board (NCDMB)',
@@ -831,29 +819,38 @@ export const CERTIFICATIONS: CertificationItem[] = [
 export const NEWS_ARTICLES: NewsItem[] = [
   {
     id: 'news-1',
-    title: 'TOPEK Construction Advances Mangal Cement Gas Pipeline EPC Civil Works',
+    title: 'TOPEK Construction Advances PRMS Station & Gas Supply Civil Works for Mangal Cement Plant',
     date: 'February 2026',
     category: 'Project Milestone',
-    excerpt: 'Civil works for the critical natural gas pipeline supplying Mangal Cement Plant in Iluagba achieve 85% completion milestone, including reinforced river crossings and valve chambers.',
-    image: '/assets/projects/mangal-cement/WhatsApp Image 2026-10-16 at 2.38.19 PM.jpeg',
+    excerpt: 'Civil and structural execution for the PRMS station and natural gas pipeline supplying Mangal Cement Plant in Iluagba achieves major milestone, including reinforced river crossings, control buildings, and valve chambers.',
+    image: '/assets/projects/mangal-prms-station.jpg',
     author: 'Project Engineering Team'
   },
   {
     id: 'news-2',
-    title: 'TOPEK Expands Heavy Haulage Fleet with Additional 100-Ton Lowbed Transporters',
+    title: 'TOPEK Expands Heavy Haulage & Construction Fleet with Additional Multi-Axle Transporters',
     date: 'January 2026',
-    category: 'Corporate Growth',
-    excerpt: 'To support concurrent multi-state industrial projects across Nigeria, TOPEK Construction has commissioned new multi-axle prime movers and heavy lowbed semi-trailers.',
-    image: '/assets/projects/general/WhatsApp Image 2026-10-15 at 1.45.38 PM.jpeg',
+    category: 'Fleet & Operations',
+    excerpt: 'To support concurrent multi-state industrial projects across Nigeria, TOPEK Construction has expanded its CAT, Sany, IVECO & Howo heavy fleet with additional multi-axle prime movers and lowbed trailers.',
+    image: '/assets/divisions/div-08-heavy-haulage.jpg',
     author: 'Logistics Directorate'
   },
   {
     id: 'news-3',
-    title: 'Achieving Over 750,000 Safe Man-Hours Without Lost Time Injury (LTI)',
+    title: 'Delivering 60 MMSCFD PRMS Civil Works for BUA Cement Phase 2 with Zero LTI',
     date: 'November 2025',
     category: 'HSE Achievement',
-    excerpt: 'Demonstrating an unwavering commitment to site safety, TOPEK Construction Limited celebrates another milestone across high-risk industrial civil construction sites.',
-    image: '/assets/projects/completed/20201127_092812.jpg',
+    excerpt: 'Surpassing 750,000 safe man-hours without Lost Time Injury (LTI), TOPEK Construction delivered complete PRMS civil foundations, pipe sleepers, and control rooms for BUA Cement Phase 2 in Sokoto.',
+    image: '/assets/projects/bua-prms-phase2.jpg',
     author: 'QHSE Directorate'
+  },
+  {
+    id: 'news-4',
+    title: 'Ardagh Glass Packaging Heavy Warehouse & Steel Portal Frame Upgrade Underway in Ikeja',
+    date: 'March 2026',
+    category: 'Project Milestone',
+    excerpt: 'Our structural steel and civil teams are progressing rapidly on Ardagh Nigeria warehouse expansion, precision heavy generator foundation pads, and reinforced industrial flooring in Ikeja Industrial Estate.',
+    image: '/assets/projects/ardagh-warehouse-gallery.jpg',
+    author: 'Civil & Structural Directorate'
   }
 ];

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { PageBanner } from '../components/layout/PageBanner';
 import { CtaBanner } from '../components/CtaBanner';
-import { MapPin, CheckCircle, PaperPlaneRight, GraduationCap, Briefcase, WarningCircle } from '@phosphor-icons/react';
+import { MapPin, CheckCircle, PaperPlaneRight, GraduationCap, Briefcase, WarningCircle, LinkSimple } from '@phosphor-icons/react';
 import { api } from '../lib/api';
 
 interface CareerPageProps {
@@ -9,10 +9,12 @@ interface CareerPageProps {
 }
 
 export const CareerPage: React.FC<CareerPageProps> = ({ onOpenContact }) => {
+  const [departmentFilter, setDepartmentFilter] = useState('All');
   const [selectedRole, setSelectedRole] = useState('');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [cvLink, setCvLink] = useState('');
   const [qualifications, setQualifications] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -53,9 +55,13 @@ export const CareerPage: React.FC<CareerPageProps> = ({ onOpenContact }) => {
       location: 'Ikeja / Operational Yards',
       type: 'Full Time',
       experience: '5+ Years',
-      description: 'Manage mobilization, preventive maintenance schedules, and daily inspection logs for 70+ heavy civil equipment units.'
+      description: 'Manage mobilization, preventive maintenance schedules, and daily inspection logs for 70+ construction & heavy equipment units.'
     }
   ];
+
+  const departments = ['All', ...Array.from(new Set(jobs.map((j) => j.department)))];
+  const filteredJobs =
+    departmentFilter === 'All' ? jobs : jobs.filter((j) => j.department === departmentFilter);
 
   const handleApply = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -63,18 +69,23 @@ export const CareerPage: React.FC<CareerPageProps> = ({ onOpenContact }) => {
     setErrorMessage(null);
 
     try {
+      const compiledMessage = cvLink.trim()
+        ? `${qualifications}\n\nCV / Portfolio Link: ${cvLink.trim()}`
+        : qualifications;
+
       await api.submitLead({
         fullName,
         email,
         phone,
         organization: 'Career Applicant',
         divisionInterest: selectedRole ? `Career: ${selectedRole}` : 'Career / Engineering Application',
-        message: qualifications,
+        message: compiledMessage,
       });
       setAppSubmitted(true);
       setFullName('');
       setEmail('');
       setPhone('');
+      setCvLink('');
       setQualifications('');
     } catch (err: any) {
       setErrorMessage(err.message || 'Failed to submit application. Please check your network and try again.');
@@ -91,56 +102,50 @@ export const CareerPage: React.FC<CareerPageProps> = ({ onOpenContact }) => {
         badge="JOIN OUR TALENT & MENTORSHIP POOL"
         subtitle="Join our multidisciplinary team of licensed engineers, technical specialists, and project managers shaping Nigerian infrastructure."
         breadcrumbs={[{ label: 'Careers & Talent' }]}
-        bgImage="/assets/projects/hero-pipeline-sunset.png"
+        bgImage="/assets/divisions/div-03-manpower.jpg"
       />
 
-      <section className="py-20 sm:py-28 bg-[#F4F6FA] border-b border-[#DCE3EF]">
+      <section className="py-20 sm:py-24 bg-[#F4F6FA] border-b border-[#DCE3EF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Intro culture */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-16">
             <div className="lg:col-span-7 space-y-6">
-              <div className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 bg-[#ED251D]"></div>
-                <span className="font-mono text-[11px] font-semibold text-[#293FAD] uppercase tracking-[0.2em]">
-                  Talent & Human Capital
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-1 bg-[#ED251D] rounded-full"></div>
+                <span className="font-mono text-[11px] font-bold text-[#293FAD] uppercase tracking-[0.2em]">
+                  Talent &amp; Human Capital
                 </span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-black uppercase text-[#071B49] font-heading tracking-tight leading-tight">
-                BUILD YOUR ENGINEERING CAREER WITH PURPOSE.
+                BUILD YOUR ENGINEERING CAREER <span className="text-[#ED251D]">WITH PURPOSE.</span>
               </h2>
-              <div className="w-12 h-1 bg-[#ED251D]"></div>
               <p className="text-sm sm:text-base text-[#65718A] leading-relaxed font-sans">
                 At TOPEK Construction Limited, our personnel drive our operational superiority. We foster an engineering culture founded upon zero-compromise safety, continuous technical advancement, and direct participation in transformative infrastructure projects across Nigeria.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
-                <div className="flex items-center gap-2.5 text-xs font-mono font-semibold text-[#071B49]">
-                  <CheckCircle size={16} weight="fill" className="text-[#ED251D] shrink-0" />
-                  <span>COREN Structured Mentorship</span>
-                </div>
-                <div className="flex items-center gap-2.5 text-xs font-mono font-semibold text-[#071B49]">
-                  <CheckCircle size={16} weight="fill" className="text-[#ED251D] shrink-0" />
-                  <span>750,000+ LTI-Free Safety Culture</span>
-                </div>
-                <div className="flex items-center gap-2.5 text-xs font-mono font-semibold text-[#071B49]">
-                  <CheckCircle size={16} weight="fill" className="text-[#ED251D] shrink-0" />
-                  <span>Competitive Remuneration & Welfare</span>
-                </div>
-                <div className="flex items-center gap-2.5 text-xs font-mono font-semibold text-[#071B49]">
-                  <CheckCircle size={16} weight="fill" className="text-[#ED251D] shrink-0" />
-                  <span>Mega Industrial Project Exposure</span>
-                </div>
+                {[
+                  'COREN Structured Mentorship',
+                  '750,000+ LTI-Free Safety Culture',
+                  'Competitive Remuneration & Welfare',
+                  'Mega Industrial Project Exposure'
+                ].map((perk) => (
+                  <div key={perk} className="flex items-center gap-2.5 text-xs font-semibold text-[#071B49] bg-white p-3.5 rounded-xl border border-[#DCE3EF]">
+                    <CheckCircle size={16} weight="fill" className="text-[#293FAD] shrink-0" />
+                    <span>{perk}</span>
+                  </div>
+                ))}
               </div>
             </div>
 
-            <div className="lg:col-span-5 bg-[#071B49] text-white p-8 rounded-xs border border-[#142B78] shadow-xl space-y-4">
-              <div className="w-12 h-12 rounded-xs bg-[#142B78] border border-[#293FAD] flex items-center justify-center text-[#293FAD]">
-                <GraduationCap size={28} weight="bold" />
+            <div className="lg:col-span-5 bg-[#071B49] text-white p-8 rounded-2xl border border-[#142B78] shadow-xl space-y-4">
+              <div className="w-12 h-12 rounded-xl bg-[#142B78] border border-white/15 flex items-center justify-center text-white shadow-sm">
+                <GraduationCap size={28} weight="duotone" />
               </div>
               <h3 className="text-lg font-black font-heading uppercase text-white">
-                Graduate Trainee & Mentorship
+                Graduate Trainee &amp; Mentorship
               </h3>
-              <p className="text-xs sm:text-sm text-[#a1a1aa] leading-relaxed font-sans">
+              <p className="text-xs sm:text-sm text-blue-100/85 leading-relaxed font-sans">
                 We periodically recruit distinguished engineering graduates from Nigerian universities for structured field mentorship under registered COREN Fellows and project directors.
               </p>
               <button
@@ -149,7 +154,7 @@ export const CareerPage: React.FC<CareerPageProps> = ({ onOpenContact }) => {
                   const elem = document.getElementById('application-form');
                   if (elem) elem.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="mt-2 text-xs font-bold uppercase tracking-wider text-[#ED251D] hover:underline cursor-pointer inline-flex items-center gap-1.5"
+                className="mt-2 inline-flex items-center gap-2 bg-[#ED251D] hover:bg-[#C91D18] text-white px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors"
               >
                 <span>Apply for Traineeship Program</span>
                 <span>&rarr;</span>
@@ -157,45 +162,61 @@ export const CareerPage: React.FC<CareerPageProps> = ({ onOpenContact }) => {
             </div>
           </div>
 
-          {/* Open Positions */}
+          {/* Open Positions + Department Filters */}
           <div className="mb-16">
-            <div className="flex items-center justify-between mb-8">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 pb-5 border-b border-[#DCE3EF]">
               <div>
                 <h3 className="text-xl sm:text-2xl font-black uppercase text-[#071B49] font-heading">
-                  Active Openings ({jobs.length})
+                  Active Openings <span className="text-[#ED251D]">({filteredJobs.length})</span>
                 </h3>
-                <p className="text-xs text-[#293FAD] font-mono mt-1">
-                  FIELD & CORPORATE VACANCIES
+                <p className="text-xs text-[#293FAD] font-mono font-bold mt-1">
+                  FIELD &amp; CORPORATE VACANCIES
                 </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2">
+                {departments.map((dept) => (
+                  <button
+                    key={dept}
+                    onClick={() => setDepartmentFilter(dept)}
+                    className={`px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer border ${
+                      departmentFilter === dept
+                        ? 'bg-[#142B78] text-white border-[#142B78]'
+                        : 'bg-white text-[#65718A] border-[#DCE3EF] hover:border-[#293FAD] hover:text-[#071B49]'
+                    }`}
+                  >
+                    {dept}
+                  </button>
+                ))}
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {jobs.map((job) => (
+              {filteredJobs.map((job) => (
                 <div
                   key={job.id}
-                  className="bg-white p-7 rounded-xs border border-[#DCE3EF] shadow-2xs hover:border-[#071B49] transition-all flex flex-col justify-between"
+                  className="bg-white p-7 rounded-2xl border border-[#DCE3EF] shadow-[0_6px_22px_rgba(7,27,73,0.04)] hover:border-[#293FAD] hover:shadow-[0_14px_30px_rgba(7,27,73,0.1)] transition-all flex flex-col justify-between"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-[#E9EEF7] text-[#071B49] px-2.5 py-1 rounded-xs border border-[#DCE3EF]">
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-[#E9EEF7] text-[#142B78] px-3 py-1 rounded-md border border-[#DCE3EF]">
                         {job.department}
                       </span>
-                      <span className="font-mono text-xs text-[#293FAD]">
+                      <span className="font-mono text-[11px] font-bold text-[#293FAD] bg-[#F4F6FA] px-2.5 py-0.5 rounded-md">
                         {job.type}
                       </span>
                     </div>
 
-                    <h4 className="text-base font-black text-[#071B49] font-heading uppercase">
+                    <h4 className="text-lg font-black text-[#071B49] font-heading uppercase">
                       {job.title}
                     </h4>
 
                     <div className="flex items-center gap-4 text-xs font-mono text-[#65718A]">
                       <span className="flex items-center gap-1">
-                        <MapPin size={14} className="text-[#ED251D]" />
+                        <MapPin size={14} weight="fill" className="text-[#ED251D]" />
                         {job.location}
                       </span>
-                      <span>EXP: {job.experience}</span>
+                      <span className="font-semibold text-[#17233F]">EXP: {job.experience}</span>
                     </div>
 
                     <p className="text-xs sm:text-sm text-[#65718A] leading-relaxed font-sans pt-1">
@@ -203,14 +224,14 @@ export const CareerPage: React.FC<CareerPageProps> = ({ onOpenContact }) => {
                     </p>
                   </div>
 
-                  <div className="pt-5 mt-4 border-t border-[#DCE3EF] flex justify-end">
+                  <div className="pt-5 mt-5 border-t border-[#E9EEF7] flex justify-end">
                     <button
                       onClick={() => {
                         setSelectedRole(job.title);
                         const elem = document.getElementById('application-form');
                         if (elem) elem.scrollIntoView({ behavior: 'smooth' });
                       }}
-                      className="bg-[#071B49] hover:bg-[#ED251D] text-white px-5 py-2.5 rounded-xs text-xs font-bold uppercase tracking-wider font-heading transition-colors cursor-pointer"
+                      className="bg-[#142B78] hover:bg-[#ED251D] text-white px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider font-heading transition-colors cursor-pointer"
                     >
                       Apply for Position
                     </button>
@@ -221,11 +242,11 @@ export const CareerPage: React.FC<CareerPageProps> = ({ onOpenContact }) => {
           </div>
 
           {/* Quick Application Form */}
-          <div id="application-form" className="bg-white rounded-xs p-8 sm:p-12 border border-[#DCE3EF] max-w-3xl mx-auto shadow-sm">
-            <div className="text-left mb-8 pb-6 border-b border-[#DCE3EF]">
+          <div id="application-form" className="bg-white rounded-2xl p-8 sm:p-12 border border-[#DCE3EF] max-w-3xl mx-auto shadow-[0_10px_32px_rgba(7,27,73,0.06)]">
+            <div className="text-left mb-8 pb-6 border-b border-[#E9EEF7]">
               <div className="flex items-center gap-2 mb-1">
                 <Briefcase size={16} className="text-[#ED251D]" weight="bold" />
-                <span className="font-mono text-[11px] font-semibold text-[#293FAD] uppercase tracking-widest">
+                <span className="font-mono text-[11px] font-bold text-[#293FAD] uppercase tracking-widest">
                   Candidate Portal
                 </span>
               </div>
@@ -239,7 +260,7 @@ export const CareerPage: React.FC<CareerPageProps> = ({ onOpenContact }) => {
 
             {appSubmitted ? (
               <div className="text-center py-10 space-y-4">
-                <div className="w-14 h-14 rounded-xs bg-[#E9EEF7] border border-[#DCE3EF] flex items-center justify-center mx-auto text-[#2b7a3a]">
+                <div className="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center mx-auto text-emerald-600">
                   <CheckCircle size={36} weight="fill" />
                 </div>
                 <h4 className="text-xl font-black text-[#071B49] font-heading uppercase">
@@ -250,23 +271,23 @@ export const CareerPage: React.FC<CareerPageProps> = ({ onOpenContact }) => {
                 </p>
                 <button
                   onClick={() => setAppSubmitted(false)}
-                  className="mt-3 text-xs font-mono font-bold text-[#ED251D] uppercase underline cursor-pointer"
+                  className="bg-[#142B78] hover:bg-[#293FAD] text-white px-6 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider cursor-pointer"
                 >
-                  Submit Another Profile
+                  Submit Another Application
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleApply} className="space-y-5">
+              <form onSubmit={handleApply} className="space-y-4">
                 {errorMessage && (
-                  <div className="p-3 bg-red-950/20 border border-red-500/30 rounded-xs flex items-center gap-2 text-xs text-red-700">
-                    <WarningCircle size={16} weight="fill" className="shrink-0 text-[#ED251D]" />
+                  <div className="p-3.5 bg-red-50 border border-red-200 rounded-xl flex items-center gap-2 text-xs text-red-700">
+                    <WarningCircle size={18} weight="fill" className="text-[#ED251D] shrink-0" />
                     <span>{errorMessage}</span>
                   </div>
                 )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-mono font-semibold text-[#071B49] uppercase tracking-wider mb-2">
+                    <label className="block text-[11px] font-bold text-[#071B49] uppercase tracking-wider mb-1.5">
                       Full Name *
                     </label>
                     <input
@@ -274,13 +295,12 @@ export const CareerPage: React.FC<CareerPageProps> = ({ onOpenContact }) => {
                       required
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      placeholder="e.g. Babatunde Adeyemi"
-                      className="w-full text-xs px-4 py-3 rounded-xs border border-[#DCE3EF] focus:outline-none focus:border-[#071B49] bg-[#F4F6FA]"
+                      placeholder="Engr. Adebayo Adeyemi"
+                      className="w-full text-xs px-4 py-3 rounded-xl border border-[#DCE3EF] bg-[#F4F6FA] focus:bg-white focus:outline-none focus:border-[#293FAD] text-[#17233F]"
                     />
                   </div>
-
                   <div>
-                    <label className="block text-xs font-mono font-semibold text-[#071B49] uppercase tracking-wider mb-2">
+                    <label className="block text-[11px] font-bold text-[#071B49] uppercase tracking-wider mb-1.5">
                       Email Address *
                     </label>
                     <input
@@ -288,53 +308,67 @@ export const CareerPage: React.FC<CareerPageProps> = ({ onOpenContact }) => {
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="adeyemi@example.com"
-                      className="w-full text-xs px-4 py-3 rounded-xs border border-[#DCE3EF] focus:outline-none focus:border-[#071B49] bg-[#F4F6FA]"
+                      placeholder="candidate@email.com"
+                      className="w-full text-xs px-4 py-3 rounded-xl border border-[#DCE3EF] bg-[#F4F6FA] focus:bg-white focus:outline-none focus:border-[#293FAD] text-[#17233F]"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-mono font-semibold text-[#071B49] uppercase tracking-wider mb-2">
-                      Phone Number *
+                    <label className="block text-[11px] font-bold text-[#071B49] uppercase tracking-wider mb-1.5">
+                      Phone / WhatsApp *
                     </label>
                     <input
                       type="tel"
                       required
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+234 803 000 0000"
-                      className="w-full text-xs px-4 py-3 rounded-xs border border-[#DCE3EF] focus:outline-none focus:border-[#071B49] bg-[#F4F6FA]"
+                      placeholder="+234 800 000 0000"
+                      className="w-full text-xs px-4 py-3 rounded-xl border border-[#DCE3EF] bg-[#F4F6FA] focus:bg-white focus:outline-none focus:border-[#293FAD] text-[#17233F]"
                     />
                   </div>
-
                   <div>
-                    <label className="block text-xs font-mono font-semibold text-[#071B49] uppercase tracking-wider mb-2">
-                      Position of Interest *
+                    <label className="block text-[11px] font-bold text-[#071B49] uppercase tracking-wider mb-1.5">
+                      Target Role / Discipline
                     </label>
                     <input
                       type="text"
-                      required
                       value={selectedRole}
                       onChange={(e) => setSelectedRole(e.target.value)}
-                      placeholder="e.g. Senior Civil / Structural Engineer"
-                      className="w-full text-xs px-4 py-3 rounded-xs border border-[#DCE3EF] focus:outline-none focus:border-[#071B49] bg-[#F4F6FA]"
+                      placeholder="e.g. Senior Civil Engineer"
+                      className="w-full text-xs px-4 py-3 rounded-xl border border-[#DCE3EF] bg-[#F4F6FA] focus:bg-white focus:outline-none focus:border-[#293FAD] text-[#17233F]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-semibold text-[#071B49] uppercase tracking-wider mb-2">
-                    Professional Qualifications & Summary *
+                  <label className="block text-[11px] font-bold text-[#071B49] uppercase tracking-wider mb-1.5">
+                    CV / LinkedIn / Portfolio Link (Optional)
+                  </label>
+                  <div className="relative">
+                    <input
+                      type="url"
+                      value={cvLink}
+                      onChange={(e) => setCvLink(e.target.value)}
+                      placeholder="https://linkedin.com/in/... or Google Drive CV link"
+                      className="w-full text-xs pl-9 pr-4 py-3 rounded-xl border border-[#DCE3EF] bg-[#F4F6FA] focus:bg-white focus:outline-none focus:border-[#293FAD] text-[#17233F]"
+                    />
+                    <LinkSimple size={15} weight="bold" className="absolute left-3.5 top-3.5 text-[#293FAD]" />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-[#071B49] uppercase tracking-wider mb-1.5">
+                    Experience Summary, COREN / Trade Certifications *
                   </label>
                   <textarea
-                    required
                     rows={4}
+                    required
                     value={qualifications}
                     onChange={(e) => setQualifications(e.target.value)}
-                    placeholder="Detail your engineering degree, COREN/NSE registration, ASNT/API certifications, and project experience..."
-                    className="w-full text-xs px-4 py-3 rounded-xs border border-[#DCE3EF] focus:outline-none focus:border-[#071B49] bg-[#F4F6FA] resize-none"
+                    placeholder="Outline your years of experience, notable civil/EPC projects delivered, and professional certifications..."
+                    className="w-full text-xs px-4 py-3 rounded-xl border border-[#DCE3EF] bg-[#F4F6FA] focus:bg-white focus:outline-none focus:border-[#293FAD] text-[#17233F] resize-none"
                   ></textarea>
                 </div>
 
@@ -342,10 +376,10 @@ export const CareerPage: React.FC<CareerPageProps> = ({ onOpenContact }) => {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="inline-flex items-center gap-2 bg-[#ED251D] hover:bg-[#C91D18] disabled:opacity-60 disabled:cursor-not-allowed text-white px-8 py-3.5 rounded-xs text-xs font-bold uppercase tracking-wider font-heading transition-colors shadow-xs cursor-pointer"
+                    className="w-full bg-[#ED251D] hover:bg-[#C91D18] text-white py-3.5 rounded-xl text-xs font-bold uppercase tracking-widest transition-colors shadow-sm flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
-                    <span>{submitting ? 'Transmitting Credentials...' : 'Transmit Application'}</span>
-                    <PaperPlaneRight size={14} weight="bold" />
+                    <PaperPlaneRight size={15} weight="bold" />
+                    <span>{submitting ? 'Submitting Application...' : 'Submit Candidate Application'}</span>
                   </button>
                 </div>
               </form>
@@ -354,7 +388,7 @@ export const CareerPage: React.FC<CareerPageProps> = ({ onOpenContact }) => {
         </div>
       </section>
 
-      <CtaBanner onContactClick={() => onOpenContact('HR & Careers Inquiry')} />
+      <CtaBanner onContactClick={() => onOpenContact('Talent & Careers Inquiry')} />
     </div>
   );
 };
