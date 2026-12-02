@@ -74,26 +74,26 @@ export const AdminLeadsPage: React.FC = () => {
     <AdminLayout>
       <div className="space-y-6">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#DCE3EF]">
           <div>
-            <h1 className="text-2xl font-black text-white font-montserrat uppercase tracking-tight">
+            <h1 className="text-2xl font-black text-[#071B49] font-heading uppercase tracking-tight">
               Client RFQ & Leads Inbox
             </h1>
-            <p className="text-xs text-slate-400 mt-1">
+            <p className="text-xs text-[#65718A] mt-1">
               Live prospective inquiries, tenders, and quotation requests submitted through the portal
             </p>
           </div>
 
           {/* Status Filter Tabs */}
-          <div className="flex items-center gap-1.5 bg-slate-900 p-1.5 rounded-xl border border-slate-800">
+          <div className="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-xl border border-[#DCE3EF] shadow-2xs">
             {['All', 'New', 'In-Review', 'Contacted', 'Closed'].map((st) => (
               <button
                 key={st}
                 onClick={() => setStatusFilter(st)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${
                   statusFilter === st
-                    ? 'bg-[#eb2c1f] text-white shadow-sm'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-[#142B78] text-white shadow-xs'
+                    : 'text-[#65718A] hover:text-[#071B49]'
                 }`}
               >
                 {st}
@@ -103,24 +103,24 @@ export const AdminLeadsPage: React.FC = () => {
         </div>
 
         {notification && (
-          <div className="p-3 bg-emerald-950/80 border border-emerald-800 rounded-xl flex items-center gap-2 text-xs text-emerald-200">
-            <CheckCircle size={18} weight="fill" className="text-emerald-400 shrink-0" />
+          <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center gap-2 text-xs text-emerald-800 font-medium">
+            <CheckCircle size={18} weight="fill" className="text-emerald-600 shrink-0" />
             <span>{notification}</span>
           </div>
         )}
 
         {errorMessage && (
-          <div className="p-3 bg-red-950/80 border border-red-800 rounded-xl flex items-center gap-2 text-xs text-red-200">
-            <WarningCircle size={18} weight="fill" className="text-red-400 shrink-0" />
+          <div className="p-3.5 bg-red-50 border border-red-200 rounded-xl flex items-center gap-2 text-xs text-red-700 font-medium">
+            <WarningCircle size={18} weight="fill" className="text-[#ED251D] shrink-0" />
             <span>{errorMessage}</span>
           </div>
         )}
 
         {/* Leads Table */}
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-sm">
+        <div className="bg-white border border-[#DCE3EF] rounded-2xl overflow-hidden shadow-[0_6px_22px_rgba(7,27,73,0.04)]">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-slate-300">
-              <thead className="bg-slate-950/80 text-slate-400 uppercase tracking-wider text-[10px] font-bold border-b border-slate-800">
+            <table className="w-full text-left text-xs text-[#17233F]">
+              <thead className="bg-[#F4F6FA] text-[#65718A] uppercase tracking-wider text-[10px] font-bold border-b border-[#DCE3EF]">
                 <tr>
                   <th className="p-4">Contact Person</th>
                   <th className="p-4">Client / Organization</th>
@@ -131,10 +131,10 @@ export const AdminLeadsPage: React.FC = () => {
                   <th className="p-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800">
+              <tbody className="divide-y divide-[#E9EEF7]">
                 {leads.length === 0 ? (
                   <tr>
-                    <td colSpan={7} className="p-8 text-center text-slate-500">
+                    <td colSpan={7} className="p-8 text-center text-[#65718A]">
                       No quotation requests found for this filter.
                     </td>
                   </tr>
@@ -143,41 +143,43 @@ export const AdminLeadsPage: React.FC = () => {
                     <tr
                       key={lead._id}
                       onClick={() => openLeadDrawer(lead)}
-                      className="hover:bg-slate-800/50 transition-colors cursor-pointer"
+                      className="hover:bg-[#F4F6FA]/75 transition-colors cursor-pointer"
                     >
-                      <td className="p-4 font-bold text-white flex items-center gap-2">
-                        <User size={16} className="text-slate-500" />
+                      <td className="p-4 font-bold text-[#071B49] flex items-center gap-2">
+                        <User size={16} className="text-[#293FAD]" />
                         <span>{lead.fullName}</span>
                       </td>
-                      <td className="p-4 text-slate-300 font-semibold">
+                      <td className="p-4 text-[#17233F] font-semibold">
                         {lead.organization || 'Individual Client'}
                       </td>
-                      <td className="p-4 text-amber-400">
+                      <td className="p-4 text-[#293FAD] font-semibold">
                         {lead.divisionInterest || 'General Civil Engineering'}
                       </td>
-                      <td className="p-4 font-mono text-emerald-400">
+                      <td className="p-4 font-mono text-[#142B78] font-semibold">
                         {lead.budget || 'Not specified'}
                       </td>
                       <td className="p-4">
-                        <span className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                          lead.status === 'New'
-                            ? 'bg-amber-400/20 text-amber-300 border border-amber-500/30'
-                            : lead.status === 'In-Review'
-                            ? 'bg-blue-400/20 text-blue-300 border border-blue-500/30'
-                            : lead.status === 'Contacted'
-                            ? 'bg-emerald-400/20 text-emerald-300 border border-emerald-500/30'
-                            : 'bg-slate-700/50 text-slate-400'
-                        }`}>
+                        <span
+                          className={`px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                            lead.status === 'New'
+                              ? 'bg-red-50 text-[#ED251D] border border-red-200'
+                              : lead.status === 'In-Review'
+                              ? 'bg-[#E9EEF7] text-[#293FAD] border border-[#DCE3EF]'
+                              : lead.status === 'Contacted'
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              : 'bg-slate-100 text-[#65718A]'
+                          }`}
+                        >
                           {lead.status}
                         </span>
                       </td>
-                      <td className="p-4 text-slate-400 text-[11px] font-mono">
+                      <td className="p-4 text-[#65718A] text-[11px] font-mono">
                         {new Date(lead.createdAt).toLocaleDateString()}
                       </td>
                       <td className="p-4 text-right" onClick={(e) => e.stopPropagation()}>
                         <button
                           onClick={() => setDeleteTargetId(lead._id)}
-                          className="p-1.5 rounded-lg bg-red-950/60 hover:bg-red-900 text-red-300 transition-colors cursor-pointer"
+                          className="p-1.5 rounded-lg bg-red-50 hover:bg-[#ED251D] text-[#ED251D] hover:text-white transition-colors cursor-pointer"
                           title="Delete Lead"
                         >
                           <Trash size={16} />
@@ -193,76 +195,72 @@ export const AdminLeadsPage: React.FC = () => {
 
         {/* Detailed Inspection Drawer */}
         {selectedLead && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm overflow-y-auto">
-            <div className="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-xl overflow-hidden shadow-2xl my-auto">
-              <div className="bg-slate-950 p-5 border-b border-slate-800 flex items-center justify-between">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#071B49]/75 backdrop-blur-sm overflow-y-auto">
+            <div className="bg-white border border-[#DCE3EF] rounded-2xl w-full max-w-xl overflow-hidden shadow-2xl my-auto">
+              <div className="bg-[#071B49] p-5 flex items-center justify-between text-white">
                 <div>
-                  <h3 className="text-base font-bold text-white font-montserrat uppercase">
+                  <h3 className="text-base font-bold font-heading uppercase">
                     Quotation Request Review
                   </h3>
-                  <span className="text-xs text-slate-400 font-mono">
+                  <span className="text-xs text-blue-200 font-mono">
                     ID: {selectedLead._id} · Received {new Date(selectedLead.createdAt).toLocaleString()}
                   </span>
                 </div>
                 <button
                   onClick={() => setSelectedLead(null)}
-                  className="p-1 text-slate-400 hover:text-white"
+                  className="p-1 text-blue-200 hover:text-white cursor-pointer"
                 >
                   <X size={20} />
                 </button>
               </div>
 
               <div className="p-6 space-y-4">
-                {/* Client Contact Info */}
-                <div className="grid grid-cols-2 gap-3 p-4 bg-slate-950 rounded-2xl border border-slate-800">
+                <div className="grid grid-cols-2 gap-3 p-4 bg-[#F4F6FA] rounded-xl border border-[#DCE3EF]">
                   <div>
-                    <span className="text-[10px] font-bold uppercase text-slate-500 block">Name</span>
-                    <span className="text-xs font-bold text-white">{selectedLead.fullName}</span>
+                    <span className="text-[10px] font-bold uppercase text-[#65718A] block">Name</span>
+                    <span className="text-xs font-bold text-[#071B49]">{selectedLead.fullName}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold uppercase text-slate-500 block">Organization</span>
-                    <span className="text-xs text-slate-300">{selectedLead.organization || 'None'}</span>
+                    <span className="text-[10px] font-bold uppercase text-[#65718A] block">Organization</span>
+                    <span className="text-xs text-[#17233F]">{selectedLead.organization || 'None'}</span>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold uppercase text-slate-500 block">Email</span>
-                    <a href={`mailto:${selectedLead.email}`} className="text-xs text-amber-400 hover:underline">
+                    <span className="text-[10px] font-bold uppercase text-[#65718A] block">Email</span>
+                    <a href={`mailto:${selectedLead.email}`} className="text-xs text-[#293FAD] font-semibold hover:underline">
                       {selectedLead.email}
                     </a>
                   </div>
                   <div>
-                    <span className="text-[10px] font-bold uppercase text-slate-500 block">Phone</span>
-                    <a href={`tel:${selectedLead.phone}`} className="text-xs text-emerald-400 hover:underline">
+                    <span className="text-[10px] font-bold uppercase text-[#65718A] block">Phone</span>
+                    <a href={`tel:${selectedLead.phone}`} className="text-xs text-[#142B78] font-semibold hover:underline">
                       {selectedLead.phone}
                     </a>
                   </div>
                 </div>
 
-                {/* Scope & Details */}
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block mb-1">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#071B49] block mb-1">
                     Project Brief & Specifications:
                   </span>
-                  <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800 text-xs text-slate-200 leading-relaxed font-sans whitespace-pre-wrap">
+                  <div className="p-4 bg-[#F4F6FA] rounded-xl border border-[#DCE3EF] text-xs text-[#17233F] leading-relaxed font-sans whitespace-pre-wrap">
                     {selectedLead.message}
                   </div>
                 </div>
 
-                {/* Division & Budget */}
-                <div className="flex items-center justify-between p-3 bg-slate-800/60 rounded-xl border border-slate-700 text-xs">
+                <div className="flex items-center justify-between p-3 bg-[#E9EEF7] rounded-xl border border-[#DCE3EF] text-xs text-[#071B49]">
                   <span><strong>Division:</strong> {selectedLead.divisionInterest || 'General'}</span>
-                  <span><strong>Budget:</strong> <span className="font-mono text-amber-400">{selectedLead.budget || 'Open'}</span></span>
+                  <span><strong>Budget:</strong> <span className="font-mono text-[#293FAD] font-bold">{selectedLead.budget || 'Open'}</span></span>
                 </div>
 
-                {/* Status Updater & Internal Engineering Notes */}
-                <div className="pt-2 space-y-3 border-t border-slate-800">
+                <div className="pt-2 space-y-3 border-t border-[#E9EEF7]">
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#071B49] mb-1">
                       Update Review Status
                     </label>
                     <select
                       value={leadStatus}
                       onChange={(e) => setLeadStatus(e.target.value)}
-                      className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white focus:outline-none focus:border-[#eb2c1f]"
+                      className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-[#DCE3EF] bg-[#F4F6FA] text-[#17233F] focus:bg-white focus:outline-none focus:border-[#293FAD]"
                     >
                       <option value="New">New (Unaddressed)</option>
                       <option value="In-Review">In-Review (Estimating Team Analyzing)</option>
@@ -272,7 +270,7 @@ export const AdminLeadsPage: React.FC = () => {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#071B49] mb-1">
                       Internal Engineering Estimator Notes
                     </label>
                     <textarea
@@ -280,23 +278,23 @@ export const AdminLeadsPage: React.FC = () => {
                       value={internalNotes}
                       onChange={(e) => setInternalNotes(e.target.value)}
                       placeholder="e.g. Sent BOQ template, site inspection scheduled for Thursday in Ikeja..."
-                      className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-700 bg-slate-950 text-white focus:outline-none focus:border-[#eb2c1f] resize-none"
+                      className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-[#DCE3EF] bg-[#F4F6FA] text-[#17233F] focus:bg-white focus:outline-none focus:border-[#293FAD] resize-none"
                     ></textarea>
                   </div>
                 </div>
 
-                <div className="pt-3 flex justify-end gap-3 border-t border-slate-800">
+                <div className="pt-3 flex justify-end gap-3 border-t border-[#E9EEF7]">
                   <button
                     type="button"
                     onClick={() => setSelectedLead(null)}
-                    className="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white"
+                    className="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-[#65718A] hover:text-[#071B49] cursor-pointer"
                   >
                     Close
                   </button>
                   <button
                     type="button"
                     onClick={handleUpdateStatus}
-                    className="bg-[#eb2c1f] hover:bg-[#c81e12] text-white px-6 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors shadow cursor-pointer"
+                    className="bg-[#ED251D] hover:bg-[#C91D18] text-white px-6 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors shadow cursor-pointer"
                   >
                     Save Status & Notes
                   </button>
@@ -308,32 +306,32 @@ export const AdminLeadsPage: React.FC = () => {
 
         {/* Delete Confirmation Modal */}
         {deleteTargetId && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-            <div className="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-sm p-6 shadow-2xl space-y-4">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#071B49]/75 backdrop-blur-sm">
+            <div className="bg-white border border-[#DCE3EF] rounded-2xl w-full max-w-sm p-6 shadow-2xl space-y-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-red-950/60 border border-red-800/60 flex items-center justify-center text-red-400">
+                <div className="w-10 h-10 rounded-xl bg-red-50 border border-red-200 flex items-center justify-center text-[#ED251D]">
                   <WarningCircle size={22} weight="fill" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white uppercase tracking-tight">Delete Lead</h4>
-                  <p className="text-xs text-slate-400">This action cannot be undone.</p>
+                  <h4 className="text-sm font-bold text-[#071B49] uppercase tracking-tight">Delete Lead</h4>
+                  <p className="text-xs text-[#65718A]">This action cannot be undone.</p>
                 </div>
               </div>
-              <p className="text-xs text-slate-300">
+              <p className="text-xs text-[#17233F]">
                 Are you sure you want to permanently delete this client inquiry?
               </p>
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setDeleteTargetId(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-slate-400 hover:text-white cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider text-[#65718A] hover:text-[#071B49] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={confirmDeleteLead}
-                  className="bg-red-700 hover:bg-red-800 text-white px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
+                  className="bg-[#ED251D] hover:bg-[#C91D18] text-white px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
                 >
                   Confirm Delete
                 </button>

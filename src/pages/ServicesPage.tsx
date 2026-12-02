@@ -19,14 +19,14 @@ import {
 } from '@phosphor-icons/react';
 
 const iconMap: Record<string, React.ReactNode> = {
-  Buildings: <Buildings size={32} weight="duotone" className="text-[#eb2c1f]" />,
-  Compass: <Compass size={32} weight="duotone" className="text-[#eb2c1f]" />,
-  Users: <Users size={32} weight="duotone" className="text-[#eb2c1f]" />,
-  HouseLine: <HouseLine size={32} weight="duotone" className="text-[#eb2c1f]" />,
-  Armchair: <Armchair size={32} weight="duotone" className="text-[#eb2c1f]" />,
-  Package: <Package size={32} weight="duotone" className="text-[#eb2c1f]" />,
-  Plant: <Plant size={32} weight="duotone" className="text-[#eb2c1f]" />,
-  Truck: <Truck size={32} weight="duotone" className="text-[#eb2c1f]" />,
+  Buildings: <Buildings size={32} weight="duotone" className="text-[#ED251D]" />,
+  Compass: <Compass size={32} weight="duotone" className="text-[#ED251D]" />,
+  Users: <Users size={32} weight="duotone" className="text-[#ED251D]" />,
+  HouseLine: <HouseLine size={32} weight="duotone" className="text-[#ED251D]" />,
+  Armchair: <Armchair size={32} weight="duotone" className="text-[#ED251D]" />,
+  Package: <Package size={32} weight="duotone" className="text-[#ED251D]" />,
+  Plant: <Plant size={32} weight="duotone" className="text-[#ED251D]" />,
+  Truck: <Truck size={32} weight="duotone" className="text-[#ED251D]" />,
 };
 
 interface ServicesPageProps {
@@ -59,18 +59,18 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
         bgImage="/assets/projects/hero-industrial-complex.png"
       />
 
-      <section className="py-16 sm:py-24 bg-[#faf9f6] border-b border-[#e5e4de]">
+      <section className="py-16 sm:py-24 bg-[#F4F6FA] border-b border-[#DCE3EF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header & Search Bar */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-[#e5e4de]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-[#DCE3EF]">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <div className="w-1.5 h-1.5 bg-[#eb2c1f]"></div>
-                <span className="font-mono text-[11px] font-semibold text-[#8a8d98] uppercase tracking-[0.2em]">
+                <div className="w-1.5 h-1.5 bg-[#ED251D]"></div>
+                <span className="font-mono text-[11px] font-semibold text-[#293FAD] uppercase tracking-[0.2em]">
                   Comprehensive Technical Directory · RC 1946874
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-black uppercase text-[#141518] font-heading tracking-tight">
+              <h2 className="text-2xl sm:text-4xl font-black uppercase text-[#071B49] font-heading tracking-tight">
                 Specialized Service Divisions
               </h2>
             </div>
@@ -81,15 +81,15 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search divisions & capabilities..."
-                className="w-full text-xs pl-9 pr-9 py-3 rounded-xs border border-[#e5e4de] focus:outline-none focus:border-[#eb2c1f] bg-white shadow-2xs"
+                className="w-full text-xs pl-9 pr-9 py-3 rounded-xs border border-[#DCE3EF] focus:outline-none focus:border-[#ED251D] bg-white shadow-2xs"
               />
-              <MagnifyingGlass size={16} weight="bold" className="absolute left-3 top-3.5 text-[#8a8d98]" />
+              <MagnifyingGlass size={16} weight="bold" className="absolute left-3 top-3.5 text-[#293FAD]" />
               {search && (
                 <button
                   type="button"
                   onClick={() => setSearch('')}
                   aria-label="Clear search"
-                  className="absolute right-3 top-3.5 text-[#8a8d98] hover:text-[#141518] transition-colors cursor-pointer"
+                  className="absolute right-3 top-3.5 text-[#293FAD] hover:text-[#071B49] transition-colors cursor-pointer"
                 >
                   <X size={14} weight="bold" />
                 </button>
@@ -106,25 +106,25 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                 <div
                   key={div.id}
                   id={div.slug}
-                  className="bg-white rounded-xs overflow-hidden border border-[#e5e4de] hover:border-[#141518] shadow-2xs hover:shadow-md transition-all duration-300"
+                  className="bg-white rounded-xs overflow-hidden border border-[#DCE3EF] hover:border-[#071B49] shadow-2xs hover:shadow-md transition-all duration-300"
                 >
                   <div className={`grid grid-cols-1 lg:grid-cols-12 items-stretch ${isEven ? 'lg:flex-row-reverse' : ''}`}>
                     {/* Visual Project Image */}
-                    <div className={`lg:col-span-5 relative min-h-[300px] sm:min-h-[360px] bg-[#141518] ${isEven ? 'lg:order-2' : ''}`}>
+                    <div className={`lg:col-span-5 relative min-h-[300px] sm:min-h-[360px] bg-[#071B49] ${isEven ? 'lg:order-2' : ''}`}>
                       <img
                         src={div.image}
                         alt={div.title}
                         className="w-full h-full object-cover"
                         loading="lazy"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#141518]/90 via-transparent to-transparent"></div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#071B49]/90 via-transparent to-transparent"></div>
 
-                      <div className="absolute top-4 left-4 bg-[#141518] text-white text-xs font-mono font-bold px-3 py-1 rounded-xs border border-[#2e3138]">
+                      <div className="absolute top-4 left-4 bg-[#071B49] text-white text-xs font-mono font-bold px-3 py-1 rounded-xs border border-[#293FAD]">
                         DIVISION 0{div.number}
                       </div>
 
                       <div className="absolute bottom-4 inset-x-4 text-white">
-                        <span className="text-[10px] font-mono font-bold text-[#c27803] uppercase tracking-wider block">
+                        <span className="text-[10px] font-mono font-bold text-[#293FAD] uppercase tracking-wider block">
                           Operational Portfolio
                         </span>
                         <h4 className="text-sm font-bold truncate font-heading">{div.subtitle}</h4>
@@ -135,32 +135,32 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                     <div className={`lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between ${isEven ? 'lg:order-1' : ''}`}>
                       <div className="space-y-4">
                         <div className="flex items-center gap-3.5">
-                          <div className="w-12 h-12 rounded-xs bg-[#f5f4f0] text-[#eb2c1f] flex items-center justify-center border border-[#e5e4de] shrink-0">
+                          <div className="w-12 h-12 rounded-xs bg-[#E9EEF7] text-[#ED251D] flex items-center justify-center border border-[#DCE3EF] shrink-0">
                             {iconMap[div.icon] || <Buildings size={26} weight="bold" />}
                           </div>
                           <div>
-                            <span className="text-[11px] font-mono font-semibold text-[#c27803] uppercase tracking-wider block">
+                            <span className="text-[11px] font-mono font-semibold text-[#293FAD] uppercase tracking-wider block">
                               {div.subtitle}
                             </span>
-                            <h3 className="text-xl sm:text-2xl font-black text-[#141518] font-heading">
+                            <h3 className="text-xl sm:text-2xl font-black text-[#071B49] font-heading">
                               {div.title}
                             </h3>
                           </div>
                         </div>
 
-                        <p className="text-xs sm:text-sm text-[#555861] leading-relaxed font-sans">
+                        <p className="text-xs sm:text-sm text-[#65718A] leading-relaxed font-sans">
                           {div.fullDescription}
                         </p>
 
                         {/* Capabilities Checklist */}
                         <div className="pt-2">
-                          <h4 className="text-[11px] font-mono uppercase tracking-widest text-[#8a8d98] mb-2.5">
+                          <h4 className="text-[11px] font-mono uppercase tracking-widest text-[#293FAD] mb-2.5">
                             Specialist Technical Capabilities:
                           </h4>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             {div.capabilities.map((cap, i) => (
-                              <div key={i} className="flex items-center gap-2 text-xs font-semibold text-[#141518] bg-[#faf9f6] p-2.5 rounded-xs border border-[#e5e4de]">
-                                <CheckCircle size={14} weight="fill" className="text-[#eb2c1f] shrink-0" />
+                              <div key={i} className="flex items-center gap-2 text-xs font-semibold text-[#071B49] bg-[#F4F6FA] p-2.5 rounded-xs border border-[#DCE3EF]">
+                                <CheckCircle size={14} weight="fill" className="text-[#ED251D] shrink-0" />
                                 <span>{cap}</span>
                               </div>
                             ))}
@@ -169,10 +169,10 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
                       </div>
 
                       {/* Card Footer Actions */}
-                      <div className="pt-6 mt-6 border-t border-[#f0eee6] flex flex-wrap items-center justify-between gap-3">
+                      <div className="pt-6 mt-6 border-t border-[#E9EEF7] flex flex-wrap items-center justify-between gap-3">
                         <button
                           onClick={() => onOpenContact(`Inquiry: Division ${div.number} - ${div.title}`)}
-                          className="inline-flex items-center gap-2 bg-[#eb2c1f] hover:bg-[#141518] text-white text-xs font-bold uppercase tracking-widest px-5 py-2.5 rounded-xs transition-colors shadow-2xs cursor-pointer"
+                          className="inline-flex items-center gap-2 bg-[#ED251D] hover:bg-[#071B49] text-white text-xs font-bold uppercase tracking-widest px-5 py-2.5 rounded-xs transition-colors shadow-2xs cursor-pointer"
                         >
                           <FileText size={15} weight="bold" />
                           <span>Request Division RFQ</span>
@@ -180,7 +180,7 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({
 
                         <button
                           onClick={() => onSelectDivision && onSelectDivision(div)}
-                          className="text-xs font-bold text-[#141518] hover:text-[#eb2c1f] uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-colors"
+                          className="text-xs font-bold text-[#071B49] hover:text-[#ED251D] uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-colors"
                         >
                           <span>Explore Detailed Specifications</span>
                           <ArrowRight size={14} weight="bold" />

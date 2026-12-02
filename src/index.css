@@ -5,26 +5,56 @@
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-montserrat: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono-num: 'Inter', monospace;
-  
-  /* Official TOPEK Logo Palette Alignment */
-  --color-topek-red: #eb2c1f;
-  --color-topek-red-dark: #c81e12;
-  --color-topek-blue: #344297;
-  --color-topek-blue-dark: #263278;
-  --color-topek-blue-light: #4958b8;
-  --color-topek-iron: #141518;
-  --color-topek-steel: #23252a;
-  --color-topek-concrete: #f5f4f0;
-  --color-topek-paper: #faf9f6;
-  --color-topek-sand: #e7e5df;
-  --color-topek-earth: #c27803;
+
+  /* Royal-Blue-Led Corporate Engineering Design System */
+  --color-brand-blue: #293FAD;
+  --color-brand-blue-dark: #142B78;
+  --color-brand-blue-deep: #071B49;
+  --color-brand-red: #ED251D;
+  --color-brand-red-dark: #C91D18;
+  --color-white: #FFFFFF;
+  --color-background: #F4F6FA;
+  --color-surface-muted: #E9EEF7;
+  --color-text: #17233F;
+  --color-text-muted: #65718A;
+  --color-charcoal: #151A20;
+  --color-border: #DCE3EF;
+
+  /* Backward-compatible TOPEK tokens aligned to new brand palette */
+  --color-topek-red: #ED251D;
+  --color-topek-red-dark: #C91D18;
+  --color-topek-blue: #293FAD;
+  --color-topek-blue-dark: #142B78;
+  --color-topek-blue-deep: #071B49;
+  --color-topek-blue-light: #4961C9;
+  --color-topek-iron: #17233F;
+  --color-topek-steel: #142B78;
+  --color-topek-concrete: #E9EEF7;
+  --color-topek-paper: #F4F6FA;
+  --color-topek-sand: #DCE3EF;
+  --color-topek-earth: #293FAD;
+}
+
+:root {
+  --color-brand-blue: #293FAD;
+  --color-brand-blue-dark: #142B78;
+  --color-brand-blue-deep: #071B49;
+  --color-brand-red: #ED251D;
+  --color-brand-red-dark: #C91D18;
+  --color-white: #FFFFFF;
+  --color-background: #F4F6FA;
+  --color-surface-muted: #E9EEF7;
+  --color-text: #17233F;
+  --color-text-muted: #65718A;
+  --color-charcoal: #151A20;
+  --color-border: #DCE3EF;
 }
 
 html {
   scroll-behavior: smooth;
   font-family: var(--font-sans);
-  background-color: var(--color-topek-paper);
-  color: var(--color-topek-iron);
+  background-color: var(--color-background);
+  color: var(--color-text);
   width: 100%;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
@@ -38,8 +68,8 @@ body {
   padding: 0;
   overflow-x: clip;
   font-family: var(--font-sans);
-  background-color: #faf9f6;
-  color: #1a1c20;
+  background-color: var(--color-background);
+  color: var(--color-text);
 }
 
 #root {
@@ -62,20 +92,18 @@ h1, h2, h3, h4, h5, h6, .font-heading {
   font-family: var(--font-mono-num);
 }
 
-/* Subtle organic grain for paper/concrete depth */
 .bg-paper {
-  background-color: #faf9f6;
+  background-color: var(--color-background);
 }
 
 .bg-concrete {
-  background-color: #f3f2ee;
+  background-color: var(--color-surface-muted);
 }
 
 .border-architectural {
-  border-color: #e5e4de;
+  border-color: var(--color-border);
 }
 
-/* Custom architectural animations */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
@@ -83,4 +111,13 @@ h1, h2, h3, h4, h5, h6, .font-heading {
 
 .animate-fade-in {
   animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

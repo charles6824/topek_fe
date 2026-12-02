@@ -41,34 +41,34 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   return (
     <div
       onClick={onClose}
-      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 p-3 sm:p-4 bg-[#141518]/80 backdrop-blur-xs animate-fade-in"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 p-3 sm:p-4 bg-[#071B49]/80 backdrop-blur-xs animate-fade-in"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl bg-white rounded-xs shadow-2xl overflow-hidden border border-[#23252a]"
+        className="w-full max-w-2xl bg-white rounded-xs shadow-2xl overflow-hidden border border-[#142B78]"
       >
         {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-[#e5e4de] bg-[#faf9f6]">
-          <MagnifyingGlass size={20} weight="bold" className="text-[#8a8d98] shrink-0" />
+        <div className="flex items-center gap-3 px-5 py-4 border-b border-[#DCE3EF] bg-[#F4F6FA]">
+          <MagnifyingGlass size={20} weight="bold" className="text-[#293FAD] shrink-0" />
           <input
             type="text"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search 8 divisions, verified projects, equipment, clients..."
-            className="w-full text-xs sm:text-sm outline-none bg-transparent text-[#141518] placeholder-[#8a8d98] font-sans"
+            className="w-full text-xs sm:text-sm outline-none bg-transparent text-[#071B49] placeholder-[#293FAD] font-sans"
           />
           {query && (
             <button
               onClick={() => setQuery('')}
-              className="text-[#8a8d98] hover:text-[#141518] p-1 cursor-pointer"
+              className="text-[#293FAD] hover:text-[#071B49] p-1 cursor-pointer"
             >
               <X size={16} weight="bold" />
             </button>
           )}
           <button
             onClick={onClose}
-            className="font-mono text-[10px] font-bold uppercase text-[#555861] hover:text-[#eb2c1f] ml-1 px-2.5 py-1 rounded-xs bg-[#e5e4de] cursor-pointer"
+            className="font-mono text-[10px] font-bold uppercase text-[#65718A] hover:text-[#ED251D] ml-1 px-2.5 py-1 rounded-xs bg-[#DCE3EF] cursor-pointer"
           >
             Esc
           </button>
@@ -77,13 +77,13 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         {/* Results Body */}
         <div className="p-5 max-h-[60vh] overflow-y-auto space-y-5 bg-white">
           {!trimmed && (
-            <div className="py-8 text-center text-xs font-mono text-[#8a8d98]">
+            <div className="py-8 text-center text-xs font-mono text-[#293FAD]">
               TRY SEARCHING: "MANGAL CEMENT", "CIVIL", "ARDAGH", "GAS PIPELINE", "HAULAGE"
             </div>
           )}
 
           {trimmed && matchingDivisions.length === 0 && matchingProjects.length === 0 && (
-            <div className="py-8 text-center text-xs font-mono text-[#8a8d98]">
+            <div className="py-8 text-center text-xs font-mono text-[#293FAD]">
               NO RECORDS MATCHING "{query.toUpperCase()}". TRY ANOTHER KEYWORD.
             </div>
           )}
@@ -92,8 +92,8 @@ export const SearchModal: React.FC<SearchModalProps> = ({
           {matchingDivisions.length > 0 && (
             <div>
               <div className="flex items-center gap-2 mb-3 px-1">
-                <div className="w-1.5 h-1.5 bg-[#eb2c1f]"></div>
-                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#141518]">
+                <div className="w-1.5 h-1.5 bg-[#ED251D]"></div>
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#071B49]">
                   Operational Divisions ({matchingDivisions.length})
                 </span>
               </div>
@@ -105,17 +105,17 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                       onSelectResult('service', division);
                       onClose();
                     }}
-                    className="p-3.5 rounded-xs hover:bg-[#faf9f6] cursor-pointer flex items-center justify-between text-xs text-[#141518] transition-colors border border-transparent hover:border-[#e5e4de]"
+                    className="p-3.5 rounded-xs hover:bg-[#F4F6FA] cursor-pointer flex items-center justify-between text-xs text-[#071B49] transition-colors border border-transparent hover:border-[#DCE3EF]"
                   >
                     <div>
-                      <p className="font-heading font-black uppercase text-[#141518]">
+                      <p className="font-heading font-black uppercase text-[#071B49]">
                         DIV 0{division.number} · {division.title}
                       </p>
-                      <p className="text-[11px] text-[#5f636e] line-clamp-1 font-sans mt-0.5">
+                      <p className="text-[11px] text-[#65718A] line-clamp-1 font-sans mt-0.5">
                         {division.shortDescription}
                       </p>
                     </div>
-                    <ArrowRight size={14} weight="bold" className="text-[#8a8d98] shrink-0 ml-3" />
+                    <ArrowRight size={14} weight="bold" className="text-[#293FAD] shrink-0 ml-3" />
                   </div>
                 ))}
               </div>
@@ -126,8 +126,8 @@ export const SearchModal: React.FC<SearchModalProps> = ({
           {matchingProjects.length > 0 && (
             <div>
               <div className="flex items-center gap-2 mb-3 px-1">
-                <div className="w-1.5 h-1.5 bg-[#141518]"></div>
-                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#141518]">
+                <div className="w-1.5 h-1.5 bg-[#071B49]"></div>
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#071B49]">
                   Verified Projects ({matchingProjects.length})
                 </span>
               </div>
@@ -139,24 +139,24 @@ export const SearchModal: React.FC<SearchModalProps> = ({
                       onSelectResult('project', project);
                       onClose();
                     }}
-                    className="p-2.5 rounded-xs hover:bg-[#faf9f6] cursor-pointer flex items-center justify-between text-xs text-[#141518] transition-colors border border-transparent hover:border-[#e5e4de]"
+                    className="p-2.5 rounded-xs hover:bg-[#F4F6FA] cursor-pointer flex items-center justify-between text-xs text-[#071B49] transition-colors border border-transparent hover:border-[#DCE3EF]"
                   >
                     <div className="flex items-center gap-3">
                       <img
                         src={project.image}
                         alt=""
-                        className="w-12 h-10 object-cover rounded-xs shrink-0 bg-[#141518] border border-[#e5e4de]"
+                        className="w-12 h-10 object-cover rounded-xs shrink-0 bg-[#071B49] border border-[#DCE3EF]"
                       />
                       <div>
-                        <p className="font-heading font-black uppercase text-[#141518] line-clamp-1">
+                        <p className="font-heading font-black uppercase text-[#071B49] line-clamp-1">
                           {project.title}
                         </p>
-                        <p className="text-[10px] font-mono text-[#eb2c1f] font-semibold uppercase mt-0.5">
+                        <p className="text-[10px] font-mono text-[#ED251D] font-semibold uppercase mt-0.5">
                           {project.client} · {project.location}
                         </p>
                       </div>
                     </div>
-                    <ArrowRight size={14} weight="bold" className="text-[#8a8d98] shrink-0 ml-3" />
+                    <ArrowRight size={14} weight="bold" className="text-[#293FAD] shrink-0 ml-3" />
                   </div>
                 ))}
               </div>

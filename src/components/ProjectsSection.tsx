@@ -1,9 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Eye, CaretRight, ArrowRight, MapPin } from '@phosphor-icons/react';
+import { Eye, ArrowRight, MapPin, Images } from '@phosphor-icons/react';
 import { PROJECTS } from '../data/topekData';
 import type { ProjectItem } from '../data/topekData';
-import { api } from '../lib/api';
 
 interface ProjectsSectionProps {
   onImageClick: (image: string, title: string) => void;
@@ -16,37 +15,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   onProjectSelect,
   limit
 }) => {
-  const [projectsList, setProjectsList] = useState<ProjectItem[]>(PROJECTS);
+  const projectsList = PROJECTS;
   const [statusFilter, setStatusFilter] = useState<'All' | 'Ongoing' | 'Completed'>('All');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
-
-  useEffect(() => {
-    // Optionally load latest projects from MongoDB backend
-    api.getProjects()
-      .then((res) => {
-        if (res.data && Array.isArray(res.data) && res.data.length > 0) {
-          const mapped: ProjectItem[] = res.data.map((p: any) => ({
-            id: p._id || p.id,
-            title: p.title,
-            category: p.category,
-            categoryLabel: p.category.replace('-', ' ').toUpperCase(),
-            status: p.status,
-            client: p.client,
-            scope: p.scope,
-            location: p.location,
-            year: p.year,
-            featured: p.featured || false,
-            division: p.division,
-            image: p.mainImage,
-            galleryImages: p.galleryImages,
-          }));
-          setProjectsList(mapped);
-        }
-      })
-      .catch(() => {
-        // Fall back to static dataset
-      });
-  }, []);
 
   const categories = [
     { key: 'all', label: 'All Sectors' },
@@ -65,40 +36,49 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   const displayedProjects = limit ? filteredProjects.slice(0, limit) : filteredProjects;
 
   return (
-    <section id="projects" className="py-20 sm:py-28 bg-white relative border-b border-[#e5e4de]">
+    <section id="projects" className="py-20 sm:py-24 lg:py-28 bg-white relative border-b border-[#DCE3EF]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
-        <div className="max-w-3xl mb-12">
-          <div className="flex items-center gap-2 mb-3">
-            <div className="w-1.5 h-1.5 bg-[#eb2c1f]"></div>
-            <span className="font-mono text-[11px] font-semibold text-[#8a8d98] uppercase tracking-[0.2em]">
-              Verified Infrastructure Portfolio · Nigeria
-            </span>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="max-w-3xl">
+            <div className="flex items-center gap-2.5 mb-3">
+              <div className="w-9 h-1 bg-[#ED251D] rounded-full"></div>
+              <span className="font-mono text-[11px] font-bold text-[#293FAD] uppercase tracking-[0.2em]">
+                Verified Infrastructure Portfolio · Project Picture Gallery
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-4xl font-black text-[#071B49] uppercase font-heading tracking-tight leading-tight">
+              {projectsList.length} VERIFIED PROJECTS <span className="text-[#ED251D]">DELIVERED & UNDER EXECUTION.</span>
+            </h2>
+            <p className="text-sm sm:text-base text-[#65718A] font-sans leading-relaxed mt-3">
+              Multi-billion Naira EPC gas pipeline networks, heavy factory foundations, warehouse logistics terminals, and multi-storey institutional complexes delivered to tier-one industrial clients.
+            </p>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#141518] uppercase font-heading tracking-tight leading-tight">
-            11 VERIFIED PROJECTS DELIVERED & UNDER EXECUTION.
-          </h2>
-          <div className="w-12 h-1 bg-[#eb2c1f] mt-4 mb-4"></div>
-          <p className="text-sm sm:text-base text-[#555861] font-sans leading-relaxed">
-            Multi-billion Naira EPC gas pipeline networks, heavy factory foundations, warehouse logistics terminals, and multi-storey institutional complexes delivered to tier-one industrial clients.
-          </p>
+
+          <Link
+            to="/projects"
+            className="inline-flex items-center gap-2 self-start lg:self-auto px-5 py-2.5 rounded-full border border-[#ED251D]/50 text-[#ED251D] hover:bg-[#ED251D] hover:text-white text-xs font-bold uppercase tracking-wider transition-all shrink-0"
+          >
+            <span>View All Projects</span>
+            <ArrowRight size={14} weight="bold" />
+          </Link>
         </div>
 
-        {/* Filter Controls: Architectural Status + Category Filters */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-10 pb-4 border-b border-[#e5e4de]">
+        {/* Filter Controls: Royal-Blue Status + Category Filters */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-10 pb-5 border-b border-[#DCE3EF]">
           {/* Status Tabs */}
-          <div className="flex items-center gap-1.5 bg-[#f5f4f0] p-1 rounded-xs border border-[#e5e4de]">
+          <div className="flex items-center gap-1.5 bg-[#F4F6FA] p-1 rounded-xl border border-[#DCE3EF]">
             {(['All', 'Ongoing', 'Completed'] as const).map((status) => (
               <button
                 key={status}
                 onClick={() => setStatusFilter(status)}
-                className={`px-3.5 py-1.5 rounded-xs text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                className={`px-4 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                   statusFilter === status
-                    ? 'bg-[#141518] text-white shadow-2xs'
-                    : 'text-[#555861] hover:text-[#141518]'
+                    ? 'bg-[#142B78] text-white shadow-xs'
+                    : 'text-[#65718A] hover:text-[#071B49]'
                 }`}
               >
-                {status === 'All' ? 'All (11)' : status}
+                {status === 'All' ? `All (${projectsList.length})` : status}
               </button>
             ))}
           </div>
@@ -109,10 +89,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
               <button
                 key={c.key}
                 onClick={() => setCategoryFilter(c.key)}
-                className={`px-3 py-1 text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer rounded-xs border ${
+                className={`px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer rounded-lg border ${
                   categoryFilter === c.key
-                    ? 'bg-[#eb2c1f] text-white border-[#eb2c1f]'
-                    : 'bg-white text-[#555861] border-[#e5e4de] hover:border-[#141518] hover:text-[#141518]'
+                    ? 'bg-[#ED251D] text-white border-[#ED251D] shadow-xs'
+                    : 'bg-white text-[#65718A] border-[#DCE3EF] hover:border-[#293FAD] hover:text-[#142B78]'
                 }`}
               >
                 {c.label}
@@ -121,16 +101,16 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           </div>
         </div>
 
-        {/* Projects Grid */}
+        {/* Projects Gallery Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
           {displayedProjects.map((project) => (
             <div
               key={project.id}
-              className="group bg-white rounded-xs overflow-hidden border border-[#e5e4de] hover:border-[#141518] shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col justify-between"
+              className="group bg-white rounded-2xl overflow-hidden border border-[#DCE3EF] hover:border-[#293FAD] shadow-[0_6px_22px_rgba(7,27,73,0.05)] hover:shadow-[0_18px_36px_rgba(7,27,73,0.12)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
             >
               {/* Image Preview with Hover */}
               <div
-                className="relative aspect-16/10 overflow-hidden bg-[#141518] cursor-pointer"
+                className="relative aspect-16/10 overflow-hidden bg-[#071B49] cursor-pointer"
                 onClick={() => onProjectSelect ? onProjectSelect(project) : onImageClick(project.image, project.title)}
               >
                 <img
@@ -140,69 +120,76 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                   loading="lazy"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#141518]/90 via-[#141518]/20 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#071B49]/85 via-[#071B49]/15 to-transparent"></div>
 
                 {/* Status & Year Badges */}
                 <div className="absolute top-3 inset-x-3 flex items-center justify-between z-10">
-                  <span className={`px-2 py-0.5 rounded-xs text-[10px] font-mono font-bold uppercase tracking-wider shadow-xs ${
-                    project.status === 'Ongoing'
-                      ? 'bg-[#eb2c1f] text-white'
-                      : 'bg-[#141518] text-white border border-white/20'
-                  }`}>
+                  <span
+                    className={`px-2.5 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider shadow-xs ${
+                      project.status === 'Ongoing'
+                        ? 'bg-[#ED251D] text-white'
+                        : 'bg-[#142B78] text-white border border-white/20'
+                    }`}
+                  >
                     {project.status}
                   </span>
 
                   {project.year && (
-                    <span className="bg-[#141518]/90 backdrop-blur-xs text-white text-[10px] font-mono px-2 py-0.5 rounded-xs border border-[#2e3138]">
+                    <span className="bg-[#071B49]/90 backdrop-blur-xs text-white text-[10px] font-mono px-2.5 py-0.5 rounded-md border border-white/15">
                       {project.year}
                     </span>
                   )}
                 </div>
 
-                {/* Client Overlay */}
-                <div className="absolute bottom-3 inset-x-3 z-10 text-white">
-                  <span className="text-[10px] font-mono font-bold text-[#c27803] uppercase tracking-wider block">
-                    Client: {project.client}
-                  </span>
-                  <div className="flex items-center gap-1.5 text-[11px] text-[#d4d4d8] mt-0.5">
-                    <MapPin size={12} weight="fill" className="text-[#eb2c1f] shrink-0 group-hover:scale-115 transition-transform duration-200" />
-                    <span className="truncate">{project.location}</span>
+                {/* Client Overlay & Gallery Count */}
+                <div className="absolute bottom-3 inset-x-3 z-10 text-white flex items-end justify-between gap-2">
+                  <div className="min-w-0">
+                    <span className="text-[10px] font-mono font-bold text-blue-200 uppercase tracking-wider block truncate">
+                      {project.client}
+                    </span>
                   </div>
+                  {project.galleryImages && project.galleryImages.length > 1 && (
+                    <span className="inline-flex items-center gap-1 bg-[#071B49]/90 backdrop-blur-xs text-white text-[10px] font-mono px-2 py-0.5 rounded-md border border-white/15 shrink-0">
+                      <Images size={12} weight="bold" className="text-[#ED251D]" />
+                      {project.galleryImages.length}
+                    </span>
+                  )}
                 </div>
 
                 {/* Hover Inspect Icon */}
-                <div className="absolute inset-0 bg-[#141518]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
-                  <div className="w-11 h-11 bg-white text-[#141518] group-hover:bg-[#eb2c1f] group-hover:text-white rounded-xs flex items-center justify-center shadow-lg transform group-hover:scale-110 group-hover:rotate-6 transition-all duration-300">
+                <div className="absolute inset-0 bg-[#071B49]/55 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
+                  <div className="w-11 h-11 bg-white text-[#142B78] group-hover:bg-[#ED251D] group-hover:text-white rounded-xl flex items-center justify-center shadow-lg transform group-hover:scale-110 transition-all duration-300">
                     <Eye size={20} weight="bold" />
                   </div>
                 </div>
               </div>
 
-              {/* Title & Scope */}
+              {/* Title, Scope & Circular Red Arrow Footer (matching brand design) */}
               <div className="p-5 flex flex-col justify-between grow space-y-3">
                 <div>
                   <h3
                     onClick={() => onProjectSelect && onProjectSelect(project)}
-                    className="text-base font-bold text-[#141518] group-hover:text-[#eb2c1f] transition-colors leading-snug line-clamp-2 cursor-pointer font-heading"
+                    className="text-base font-bold text-[#071B49] group-hover:text-[#293FAD] transition-colors leading-snug line-clamp-2 cursor-pointer font-heading"
                   >
                     {project.title}
                   </h3>
-                  <p className="text-xs text-[#5f636e] leading-relaxed line-clamp-2 mt-2 font-sans">
+                  <p className="text-xs text-[#65718A] leading-relaxed line-clamp-2 mt-2 font-sans">
                     {project.scope}
                   </p>
                 </div>
 
                 {/* Footer details */}
-                <div className="pt-3 border-t border-[#f0eee6] flex items-center justify-between text-xs">
-                  <span className="text-[10px] font-mono uppercase text-[#8a8d98]">
-                    {project.categoryLabel || project.category}
-                  </span>
+                <div className="pt-3 border-t border-[#E9EEF7] flex items-center justify-between gap-2 text-xs">
+                  <div className="flex items-center gap-1.5 text-[11px] text-[#65718A] font-medium min-w-0">
+                    <MapPin size={13} weight="fill" className="text-[#ED251D] shrink-0" />
+                    <span className="truncate">{project.location}</span>
+                  </div>
                   <button
                     onClick={() => onProjectSelect ? onProjectSelect(project) : onImageClick(project.image, project.title)}
-                    className="inline-flex items-center gap-1 text-[#141518] group-hover:text-[#eb2c1f] font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                    aria-label={`Inspect ${project.title}`}
+                    className="w-8 h-8 rounded-full border border-[#ED251D]/45 text-[#ED251D] group-hover:bg-[#ED251D] group-hover:text-white group-hover:border-[#ED251D] flex items-center justify-center transition-all duration-200 cursor-pointer shrink-0"
                   >
-                    <span>Inspect</span>
-                    <CaretRight size={13} weight="bold" className="transform group-hover:translate-x-1 transition-transform duration-200" />
+                    <ArrowRight size={14} weight="bold" />
                   </button>
                 </div>
               </div>
@@ -214,9 +201,9 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
           <div className="mt-12 text-center">
             <Link
               to="/projects"
-              className="group/btn inline-flex items-center gap-2 bg-[#141518] hover:bg-[#eb2c1f] text-white px-8 py-3.5 rounded-xs text-xs font-bold uppercase tracking-widest transition-colors shadow-xs"
+              className="group/btn inline-flex items-center gap-2 bg-[#142B78] hover:bg-[#293FAD] text-white px-8 py-3.5 rounded-lg text-xs font-bold uppercase tracking-widest transition-all shadow-sm"
             >
-              <span>Explore All 11 Verified Projects</span>
+              <span>Explore All {projectsList.length} Verified Projects</span>
               <ArrowRight size={14} weight="bold" className="transform group-hover/btn:translate-x-1.5 transition-transform duration-200" />
             </Link>
           </div>

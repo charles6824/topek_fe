@@ -10,7 +10,7 @@ interface CertificationsPageProps {
 
 export const CertificationsPage: React.FC<CertificationsPageProps> = ({ onOpenContact }) => {
   return (
-    <div className="bg-[#faf9f6]">
+    <div className="bg-[#F4F6FA]">
       <PageBanner
         title="Regulatory Accreditations &"
         titleAccent="Statutory Licenses"
@@ -20,21 +20,21 @@ export const CertificationsPage: React.FC<CertificationsPageProps> = ({ onOpenCo
         bgImage="/assets/projects/hero-industrial-complex.png"
       />
 
-      <section className="py-20 sm:py-28 bg-[#faf9f6] border-b border-[#e5e4de]">
+      <section className="py-20 sm:py-28 bg-[#F4F6FA] border-b border-[#DCE3EF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header */}
           <div className="max-w-3xl mb-16">
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-1.5 h-1.5 bg-[#eb2c1f]"></div>
-              <span className="font-mono text-[11px] font-semibold text-[#8a8d98] uppercase tracking-[0.2em]">
+              <div className="w-1.5 h-1.5 bg-[#ED251D]"></div>
+              <span className="font-mono text-[11px] font-semibold text-[#293FAD] uppercase tracking-[0.2em]">
                 Statutory Compliance Matrix
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black uppercase text-[#141518] font-heading tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl font-black uppercase text-[#071B49] font-heading tracking-tight leading-tight">
               LICENSES, PERMITS & INDUSTRY STANDARDS.
             </h2>
-            <div className="w-12 h-1 bg-[#eb2c1f] mt-4 mb-4"></div>
-            <p className="text-sm sm:text-base text-[#555861] font-sans leading-relaxed">
+            <div className="w-12 h-1 bg-[#ED251D] mt-4 mb-4"></div>
+            <p className="text-sm sm:text-base text-[#65718A] font-sans leading-relaxed">
               TOPEK Construction Limited operates with rigorous statutory compliance across Federal and State regulatory bodies overseeing oil, gas, manufacturing, civil engineering, and infrastructure operations in Nigeria.
             </p>
           </div>
@@ -44,37 +44,37 @@ export const CertificationsPage: React.FC<CertificationsPageProps> = ({ onOpenCo
             {CERTIFICATIONS.map((cert, idx) => (
               <div
                 key={idx}
-                className="bg-white p-7 rounded-xs border border-[#e5e4de] shadow-2xs hover:border-[#141518] transition-all duration-300 flex flex-col justify-between group"
+                className="bg-white p-7 rounded-xs border border-[#DCE3EF] shadow-2xs hover:border-[#071B49] transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-5">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-[#f5f4f0] text-[#141518] px-2.5 py-1 rounded-xs border border-[#e5e4de]">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-wider bg-[#E9EEF7] text-[#071B49] px-2.5 py-1 rounded-xs border border-[#DCE3EF]">
                       {cert.category}
                     </span>
-                    <div className="w-8 h-8 rounded-xs bg-[#f5f4f0] border border-[#e5e4de] flex items-center justify-center text-[#eb2c1f]">
+                    <div className="w-8 h-8 rounded-xs bg-[#E9EEF7] border border-[#DCE3EF] flex items-center justify-center text-[#ED251D]">
                       <Certificate size={18} weight="bold" />
                     </div>
                   </div>
 
-                  <h3 className="text-base font-bold text-[#141518] group-hover:text-[#eb2c1f] transition-colors font-heading uppercase mb-2">
+                  <h3 className="text-base font-bold text-[#071B49] group-hover:text-[#ED251D] transition-colors font-heading uppercase mb-2">
                     {cert.title}
                   </h3>
 
-                  <div className="p-2.5 bg-[#f5f4f0] border border-[#e5e4de] rounded-xs font-mono text-xs font-bold text-[#141518] mb-4">
+                  <div className="p-2.5 bg-[#E9EEF7] border border-[#DCE3EF] rounded-xs font-mono text-xs font-bold text-[#071B49] mb-4">
                     REF: {cert.number}
                   </div>
 
-                  <p className="text-xs sm:text-sm text-[#5f636e] leading-relaxed font-sans">
+                  <p className="text-xs sm:text-sm text-[#65718A] leading-relaxed font-sans">
                     {cert.description}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#e5e4de] flex items-center justify-between">
+                <div className="mt-6 pt-4 border-t border-[#DCE3EF] flex items-center justify-between">
                   <div className="flex items-center gap-1.5 text-xs text-[#2b7a3a] font-mono font-semibold">
                     <CheckCircle size={15} weight="fill" className="text-[#2b7a3a] shrink-0" />
                     <span>Active & Verified</span>
                   </div>
-                  <span className="font-mono text-[10px] text-[#8a8d98] uppercase">
+                  <span className="font-mono text-[10px] text-[#293FAD] uppercase">
                     Audited
                   </span>
                 </div>
@@ -83,10 +83,10 @@ export const CertificationsPage: React.FC<CertificationsPageProps> = ({ onOpenCo
           </div>
 
           {/* Compliance Assurance Box */}
-          <div className="mt-16 bg-[#141518] text-white p-8 sm:p-12 rounded-xs border border-[#23252a] shadow-lg flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="mt-16 bg-[#071B49] text-white p-8 sm:p-12 rounded-xs border border-[#142B78] shadow-lg flex flex-col md:flex-row items-center justify-between gap-8">
             <div className="space-y-3 text-left max-w-2xl">
               <div className="flex items-center gap-2">
-                <ShieldCheck size={18} className="text-[#eb2c1f]" weight="fill" />
+                <ShieldCheck size={18} className="text-[#ED251D]" weight="fill" />
                 <span className="font-mono text-xs uppercase tracking-widest text-[#a1a1aa]">
                   Tender & Bidding Support
                 </span>
@@ -101,7 +101,7 @@ export const CertificationsPage: React.FC<CertificationsPageProps> = ({ onOpenCo
 
             <button
               onClick={() => onOpenContact('Tender / Certification Pack Request')}
-              className="bg-[#eb2c1f] hover:bg-[#c81e12] text-white px-7 py-3.5 rounded-xs text-xs font-bold uppercase tracking-wider font-heading transition-colors shadow-sm shrink-0 cursor-pointer flex items-center gap-2"
+              className="bg-[#ED251D] hover:bg-[#C91D18] text-white px-7 py-3.5 rounded-xs text-xs font-bold uppercase tracking-wider font-heading transition-colors shadow-sm shrink-0 cursor-pointer flex items-center gap-2"
             >
               <FileText size={16} weight="bold" />
               <span>Request Compliance Pack</span>

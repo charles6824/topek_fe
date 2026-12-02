@@ -3,8 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { PageBanner } from '../components/layout/PageBanner';
 import { CtaBanner } from '../components/CtaBanner';
 import { PROJECTS, type ProjectItem } from '../data/topekData';
-import { api } from '../lib/api';
-import { Eye, MapPin, ArrowRight } from '@phosphor-icons/react';
+import { Eye, MapPin, ArrowRight, Images } from '@phosphor-icons/react';
 
 interface ProjectsPageProps {
   onImageClick: (image: string, title: string) => void;
@@ -20,7 +19,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   const [searchParams] = useSearchParams();
   const initialStatus = searchParams.get('filter') || 'All';
 
-  const [projectsList, setProjectsList] = useState<ProjectItem[]>(PROJECTS);
+  const projectsList = PROJECTS;
   const [statusFilter, setStatusFilter] = useState<string>(initialStatus);
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
 
@@ -30,31 +29,6 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
       setStatusFilter(qStatus);
     }
   }, [searchParams]);
-
-  useEffect(() => {
-    api.getProjects()
-      .then((res) => {
-        if (res.data && Array.isArray(res.data) && res.data.length > 0) {
-          const mapped: ProjectItem[] = res.data.map((p: any) => ({
-            id: p._id || p.id,
-            title: p.title,
-            category: p.category,
-            categoryLabel: p.category.replace('-', ' ').toUpperCase(),
-            status: p.status,
-            client: p.client,
-            scope: p.scope,
-            location: p.location,
-            year: p.year,
-            featured: p.featured || false,
-            division: p.division,
-            image: p.mainImage,
-            galleryImages: p.galleryImages,
-          }));
-          setProjectsList(mapped);
-        }
-      })
-      .catch(() => {});
-  }, []);
 
   const categories = [
     { key: 'all', label: 'All Sectors' },
@@ -81,18 +55,18 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
         bgImage="/assets/projects/hero-pipeline-sunset.png"
       />
 
-      <section className="py-16 sm:py-24 bg-[#faf9f6] border-b border-[#e5e4de]">
+      <section className="py-16 sm:py-24 bg-[#F4F6FA] border-b border-[#DCE3EF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header & Dual Filter Controls */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-6 border-b border-[#e5e4de]">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-6 border-b border-[#DCE3EF]">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <div className="w-1.5 h-1.5 bg-[#eb2c1f]"></div>
-                <span className="font-mono text-[11px] font-semibold text-[#8a8d98] uppercase tracking-[0.2em]">
+                <div className="w-1.5 h-1.5 bg-[#ED251D]"></div>
+                <span className="font-mono text-[11px] font-semibold text-[#293FAD] uppercase tracking-[0.2em]">
                   Verified Infrastructure Portfolio · RC 1946874
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black uppercase text-[#141518] font-heading tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-black uppercase text-[#071B49] font-heading tracking-tight">
                 Engineering Projects ({filteredProjects.length})
               </h2>
             </div>
@@ -100,15 +74,15 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
             {/* Filters Row */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
               {/* Status Toggle */}
-              <div className="flex items-center gap-1.5 bg-[#f5f4f0] p-1 rounded-xs border border-[#e5e4de]">
+              <div className="flex items-center gap-1.5 bg-[#E9EEF7] p-1 rounded-xs border border-[#DCE3EF]">
                 {['All', 'Ongoing', 'Completed'].map((st) => (
                   <button
                     key={st}
                     onClick={() => setStatusFilter(st)}
                     className={`px-3.5 py-1.5 rounded-xs text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                       statusFilter === st
-                        ? 'bg-[#141518] text-white shadow-2xs'
-                        : 'text-[#555861] hover:text-[#141518]'
+                        ? 'bg-[#071B49] text-white shadow-2xs'
+                        : 'text-[#65718A] hover:text-[#071B49]'
                     }`}
                   >
                     {st}
@@ -124,8 +98,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                     onClick={() => setCategoryFilter(c.key)}
                     className={`px-3 py-1.5 rounded-xs text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer border ${
                       categoryFilter === c.key
-                        ? 'bg-[#eb2c1f] text-white border-[#eb2c1f]'
-                        : 'bg-white text-[#555861] border-[#e5e4de] hover:border-[#141518] hover:text-[#141518]'
+                        ? 'bg-[#ED251D] text-white border-[#ED251D]'
+                        : 'bg-white text-[#65718A] border-[#DCE3EF] hover:border-[#071B49] hover:text-[#071B49]'
                     }`}
                   >
                     {c.label}
@@ -140,11 +114,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
             {filteredProjects.map((project) => (
               <div
                 key={project.id}
-                className="bg-white rounded-xs overflow-hidden border border-[#e5e4de] hover:border-[#141518] shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
+                className="bg-white rounded-xs overflow-hidden border border-[#DCE3EF] hover:border-[#071B49] shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
               >
                 {/* Image Wrap */}
                 <div
-                  className="relative aspect-16/10 overflow-hidden bg-[#141518] cursor-pointer"
+                  className="relative aspect-16/10 overflow-hidden bg-[#071B49] cursor-pointer"
                   onClick={() => onProjectSelect ? onProjectSelect(project) : onImageClick(project.image, project.title)}
                 >
                   <img
@@ -153,36 +127,44 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                     className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#141518]/90 via-transparent to-transparent"></div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#071B49]/90 via-transparent to-transparent"></div>
 
                   <div className="absolute top-3 inset-x-3 flex items-center justify-between z-10">
                     <span className={`px-2 py-0.5 rounded-xs text-[10px] font-mono font-bold uppercase tracking-wider shadow-xs ${
                       project.status === 'Ongoing'
-                        ? 'bg-[#eb2c1f] text-white'
-                        : 'bg-[#141518] text-white border border-white/20'
+                        ? 'bg-[#ED251D] text-white'
+                        : 'bg-[#071B49] text-white border border-white/20'
                     }`}>
                       {project.status}
                     </span>
 
                     {project.year && (
-                      <span className="bg-[#141518]/90 text-white text-[10px] font-mono px-2 py-0.5 rounded-xs border border-[#2e3138]">
+                      <span className="bg-[#071B49]/90 text-white text-[10px] font-mono px-2 py-0.5 rounded-xs border border-[#293FAD]">
                         {project.year}
                       </span>
                     )}
                   </div>
 
-                  <div className="absolute bottom-3 inset-x-3 text-white z-10">
-                    <span className="text-[10px] font-mono font-bold text-[#c27803] uppercase tracking-wider block">
-                      Client: {project.client}
-                    </span>
-                    <p className="text-xs text-[#d4d4d8] flex items-center gap-1.5 mt-0.5">
-                      <MapPin size={12} weight="fill" className="text-[#eb2c1f] shrink-0" />
-                      <span className="truncate">{project.location}</span>
-                    </p>
+                  <div className="absolute bottom-3 inset-x-3 text-white z-10 flex items-end justify-between gap-2">
+                    <div className="min-w-0">
+                      <span className="text-[10px] font-mono font-bold text-blue-200 uppercase tracking-wider block truncate">
+                        Client: {project.client}
+                      </span>
+                      <p className="text-xs text-[#d4d4d8] flex items-center gap-1.5 mt-0.5">
+                        <MapPin size={12} weight="fill" className="text-[#ED251D] shrink-0" />
+                        <span className="truncate">{project.location}</span>
+                      </p>
+                    </div>
+                    {project.galleryImages && project.galleryImages.length > 1 && (
+                      <span className="inline-flex items-center gap-1 bg-[#071B49]/85 backdrop-blur-xs text-white text-[10px] font-mono px-2 py-0.5 rounded-xs border border-white/15 shrink-0">
+                        <Images size={12} weight="bold" className="text-[#ED251D]" />
+                        {project.galleryImages.length}
+                      </span>
+                    )}
                   </div>
 
-                  <div className="absolute inset-0 bg-[#141518]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
-                    <div className="w-11 h-11 bg-white text-[#141518] rounded-xs flex items-center justify-center shadow-lg">
+                  <div className="absolute inset-0 bg-[#071B49]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-20">
+                    <div className="w-11 h-11 bg-white text-[#071B49] rounded-xs flex items-center justify-center shadow-lg">
                       <Eye size={20} weight="bold" />
                     </div>
                   </div>
@@ -193,7 +175,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                   <div>
                     <h3
                       onClick={() => onProjectSelect(project)}
-                      className="text-base font-bold text-[#1b2a4a] group-hover:text-[#eb2c1f] transition-colors leading-snug cursor-pointer font-montserrat line-clamp-2"
+                      className="text-base font-bold text-[#071B49] group-hover:text-[#ED251D] transition-colors leading-snug cursor-pointer font-montserrat line-clamp-2"
                     >
                       {project.title}
                     </h3>
@@ -208,7 +190,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                   <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                     <button
                       onClick={() => onProjectSelect(project)}
-                      className="font-bold text-[#1b2a4a] hover:text-[#eb2c1f] uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer"
+                      className="font-bold text-[#071B49] hover:text-[#ED251D] uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer"
                     >
                       <span>Project Details</span>
                       <ArrowRight size={13} weight="bold" />
@@ -216,7 +198,7 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
 
                     <button
                       onClick={() => onOpenContact(`Inquiry regarding project: ${project.title}`)}
-                      className="text-[#eb2c1f] hover:underline font-bold"
+                      className="text-[#ED251D] hover:underline font-bold"
                     >
                       RFQ Similar
                     </button>

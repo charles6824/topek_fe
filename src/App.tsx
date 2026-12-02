@@ -5,6 +5,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ContactModal } from './components/ContactModal';
 import { LightboxModal } from './components/LightboxModal';
+import { ProjectGalleryModal } from './components/ProjectGalleryModal';
 import { SearchModal } from './components/SearchModal';
 import { ServiceDetailModal } from './components/ServiceDetailModal';
 import { ScrollToTop } from './components/ScrollToTop';
@@ -55,6 +56,7 @@ function MainApp() {
     title: ''
   });
   const [selectedDivision, setSelectedDivision] = useState<DivisionItem | null>(null);
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
 
   const handleOpenContact = (initialService = '') => {
     setContactInitialService(initialService);
@@ -70,7 +72,7 @@ function MainApp() {
   };
 
   const handleProjectSelect = (project: ProjectItem) => {
-    handleImageClick(project.image, project.title);
+    setSelectedProject(project);
   };
 
   const handleSearchResult = (type: 'service' | 'project', item: any) => {
@@ -79,7 +81,7 @@ function MainApp() {
       navigate('/services');
     } else {
       const proj = item as ProjectItem;
-      handleImageClick(proj.image, proj.title);
+      setSelectedProject(proj);
       navigate('/projects');
     }
   };
@@ -212,6 +214,12 @@ function MainApp() {
         imageSrc={lightbox.src}
         imageTitle={lightbox.title}
         onClose={() => setLightbox({ isOpen: false, src: '', title: '' })}
+      />
+
+      <ProjectGalleryModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+        onRequestQuote={(title) => handleOpenContact(title)}
       />
 
       <SearchModal

@@ -65,18 +65,18 @@ export const EquipmentPage: React.FC<EquipmentPageProps> = ({ onOpenContact }) =
         bgImage="/assets/projects/hero-industrial-complex.png"
       />
 
-      <section className="py-16 sm:py-24 bg-[#faf9f6] border-b border-[#e5e4de]">
+      <section className="py-16 sm:py-24 bg-[#F4F6FA] border-b border-[#DCE3EF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Header & Search */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-[#e5e4de]">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 pb-6 border-b border-[#DCE3EF]">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <div className="w-1.5 h-1.5 bg-[#eb2c1f]"></div>
-                <span className="font-mono text-[11px] font-semibold text-[#8a8d98] uppercase tracking-[0.2em]">
+                <div className="w-1.5 h-1.5 bg-[#ED251D]"></div>
+                <span className="font-mono text-[11px] font-semibold text-[#293FAD] uppercase tracking-[0.2em]">
                   100% Owned Heavy Plant Machinery · Rapid Mobilization
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black uppercase text-[#141518] font-heading tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-black uppercase text-[#071B49] font-heading tracking-tight">
                 Equipment Fleet Inventory ({filteredEquipment.length})
               </h2>
             </div>
@@ -88,9 +88,9 @@ export const EquipmentPage: React.FC<EquipmentPageProps> = ({ onOpenContact }) =
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search equipment, specs, tonnage..."
-                className="w-full text-xs pl-9 pr-4 py-3 rounded-xs border border-[#e5e4de] focus:outline-none focus:border-[#eb2c1f] bg-white shadow-2xs"
+                className="w-full text-xs pl-9 pr-4 py-3 rounded-xs border border-[#DCE3EF] focus:outline-none focus:border-[#ED251D] bg-white shadow-2xs"
               />
-              <MagnifyingGlass size={16} weight="bold" className="absolute left-3 top-3.5 text-[#8a8d98]" />
+              <MagnifyingGlass size={16} weight="bold" className="absolute left-3 top-3.5 text-[#293FAD]" />
             </div>
           </div>
 
@@ -102,8 +102,8 @@ export const EquipmentPage: React.FC<EquipmentPageProps> = ({ onOpenContact }) =
                 onClick={() => setFilter(cat)}
                 className={`px-3.5 py-1.5 rounded-xs text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer border ${
                   filter === cat
-                    ? 'bg-[#eb2c1f] text-white border-[#eb2c1f]'
-                    : 'bg-white text-[#555861] border-[#e5e4de] hover:border-[#141518] hover:text-[#141518]'
+                    ? 'bg-[#ED251D] text-white border-[#ED251D]'
+                    : 'bg-white text-[#65718A] border-[#DCE3EF] hover:border-[#071B49] hover:text-[#071B49]'
                 }`}
               >
                 {cat === 'all' ? 'All Fleet Units' : cat}
@@ -116,28 +116,28 @@ export const EquipmentPage: React.FC<EquipmentPageProps> = ({ onOpenContact }) =
             {filteredEquipment.map((eq) => (
               <div
                 key={eq.id}
-                className="bg-white p-6 rounded-xs border border-[#e5e4de] hover:border-[#141518] shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
+                className="bg-white p-6 rounded-xs border border-[#DCE3EF] hover:border-[#071B49] shadow-2xs hover:shadow-md transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
-                    <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#c27803] bg-[#faf9f6] px-2 py-0.5 rounded-xs border border-[#e5e4de]">
+                    <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#293FAD] bg-[#F4F6FA] px-2 py-0.5 rounded-xs border border-[#DCE3EF]">
                       {eq.category}
                     </span>
-                    <span className="text-xs font-bold text-white font-mono bg-[#141518] px-2 py-0.5 rounded-xs">
+                    <span className="text-xs font-bold text-white font-mono bg-[#071B49] px-2 py-0.5 rounded-xs">
                       Qty: {eq.quantity}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-[#141518] group-hover:text-[#eb2c1f] transition-colors font-heading leading-snug">
+                  <h3 className="text-base font-bold text-[#071B49] group-hover:text-[#ED251D] transition-colors font-heading leading-snug">
                     {eq.name}
                   </h3>
 
-                  <p className="text-xs text-[#555861] mt-2.5 font-sans leading-relaxed">
-                    <strong className="text-[#141518]">Engineering Specs:</strong> {eq.specifications}
+                  <p className="text-xs text-[#65718A] mt-2.5 font-sans leading-relaxed">
+                    <strong className="text-[#071B49]">Engineering Specs:</strong> {eq.specifications}
                   </p>
                 </div>
 
-                <div className="mt-5 pt-3 border-t border-[#f0eee6] flex items-center justify-between">
+                <div className="mt-5 pt-3 border-t border-[#E9EEF7] flex items-center justify-between">
                   <span className={`inline-flex items-center gap-1.5 text-[11px] font-bold font-mono ${
                     eq.status === 'Operational' ? 'text-emerald-700' : 'text-amber-700'
                   }`}>
@@ -147,7 +147,7 @@ export const EquipmentPage: React.FC<EquipmentPageProps> = ({ onOpenContact }) =
 
                   <button
                     onClick={() => onOpenContact(`Equipment Mobilization Request: ${eq.name}`)}
-                    className="text-xs font-mono font-bold uppercase text-[#eb2c1f] hover:text-[#141518] transition-colors cursor-pointer"
+                    className="text-xs font-mono font-bold uppercase text-[#ED251D] hover:text-[#071B49] transition-colors cursor-pointer"
                   >
                     Mobilize Fleet &rarr;
                   </button>
@@ -157,7 +157,7 @@ export const EquipmentPage: React.FC<EquipmentPageProps> = ({ onOpenContact }) =
           </div>
 
           {filteredEquipment.length === 0 && (
-            <div className="text-center py-12 text-sm text-[#71717a] bg-white rounded-xs border border-[#e5e4de]">
+            <div className="text-center py-12 text-sm text-[#71717a] bg-white rounded-xs border border-[#DCE3EF]">
               No equipment found matching "{search}".
             </div>
           )}

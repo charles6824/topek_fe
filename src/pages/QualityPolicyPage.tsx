@@ -28,7 +28,7 @@ export const QualityPolicyPage: React.FC<QualityPolicyPageProps> = ({ onOpenCont
   ];
 
   return (
-    <div className="bg-[#faf9f6]">
+    <div className="bg-[#F4F6FA]">
       <PageBanner
         title="Quality Assurance &"
         titleAccent="Zero-Defect Standards"
@@ -41,35 +41,35 @@ export const QualityPolicyPage: React.FC<QualityPolicyPageProps> = ({ onOpenCont
         bgImage="/assets/projects/hero-industrial-complex.png"
       />
 
-      <section className="py-20 sm:py-28 bg-[#faf9f6] border-b border-[#e5e4de]">
+      <section className="py-20 sm:py-28 bg-[#F4F6FA] border-b border-[#DCE3EF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-16">
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 bg-[#eb2c1f]"></div>
-                <span className="font-mono text-[11px] font-semibold text-[#8a8d98] uppercase tracking-[0.2em]">
+                <div className="w-1.5 h-1.5 bg-[#ED251D]"></div>
+                <span className="font-mono text-[11px] font-semibold text-[#293FAD] uppercase tracking-[0.2em]">
                   Quality Assurance Framework
                 </span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-black uppercase text-[#141518] font-heading tracking-tight leading-tight">
+              <h2 className="text-3xl sm:text-4xl font-black uppercase text-[#071B49] font-heading tracking-tight leading-tight">
                 DOING IT RIGHT THE FIRST TIME, EVERY TIME.
               </h2>
-              <div className="w-12 h-1 bg-[#eb2c1f]"></div>
+              <div className="w-12 h-1 bg-[#ED251D]"></div>
 
-              <div className="border-l-2 border-[#eb2c1f] pl-4 py-2 italic text-[#141518] text-xs sm:text-sm md:text-base leading-relaxed bg-[#f5f4f0] rounded-xs font-sans">
+              <div className="border-l-2 border-[#ED251D] pl-4 py-2 italic text-[#071B49] text-xs sm:text-sm md:text-base leading-relaxed bg-[#E9EEF7] rounded-xs font-sans">
                 "TOPEK Construction Limited is firmly committed to delivering civil, structural, mechanical, and infrastructural projects that consistently meet or exceed our clients’ technical requirements and statutory engineering codes."
               </div>
 
-              <p className="text-xs sm:text-sm text-[#555861] leading-relaxed font-sans">
+              <p className="text-xs sm:text-sm text-[#65718A] leading-relaxed font-sans">
                 Our quality policy is founded upon disciplined Quality Management Systems aligned with ISO 9001:2015 standards, ongoing engineering reviews, and the deployment of certified laboratory testing protocols.
               </p>
 
               <div className="flex flex-wrap gap-3 pt-2">
-                <span className="inline-flex items-center gap-2 bg-white text-[#141518] px-3.5 py-2 rounded-xs border border-[#e5e4de] text-xs font-mono font-bold">
-                  <Certificate size={16} weight="bold" className="text-[#eb2c1f]" />
+                <span className="inline-flex items-center gap-2 bg-white text-[#071B49] px-3.5 py-2 rounded-xs border border-[#DCE3EF] text-xs font-mono font-bold">
+                  <Certificate size={16} weight="bold" className="text-[#ED251D]" />
                   ISO 9001:2015 CERTIFIED
                 </span>
-                <span className="inline-flex items-center gap-2 bg-white text-[#141518] px-3.5 py-2 rounded-xs border border-[#e5e4de] text-xs font-mono font-bold">
+                <span className="inline-flex items-center gap-2 bg-white text-[#071B49] px-3.5 py-2 rounded-xs border border-[#DCE3EF] text-xs font-mono font-bold">
                   <CheckCircle size={16} weight="bold" className="text-[#2b7a3a]" />
                   COREN & ASME COMPLIANT
                 </span>
@@ -77,9 +77,9 @@ export const QualityPolicyPage: React.FC<QualityPolicyPageProps> = ({ onOpenCont
             </div>
 
             <div className="lg:col-span-5">
-              <div className="bg-[#141518] text-white p-7 sm:p-9 rounded-xs border border-[#23252a] shadow-xl space-y-5">
+              <div className="bg-[#071B49] text-white p-7 sm:p-9 rounded-xs border border-[#142B78] shadow-xl space-y-5">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xs bg-[#1e2025] border border-[#2e3138] flex items-center justify-center text-[#c27803]">
+                  <div className="w-10 h-10 rounded-xs bg-[#142B78] border border-[#293FAD] flex items-center justify-center text-[#293FAD]">
                     <Medal size={22} weight="bold" />
                   </div>
                   <h3 className="text-lg font-black font-heading uppercase text-white">
@@ -89,19 +89,19 @@ export const QualityPolicyPage: React.FC<QualityPolicyPageProps> = ({ onOpenCont
 
                 <ul className="space-y-3.5 text-xs sm:text-sm text-[#a1a1aa] font-sans">
                   <li className="flex items-start gap-2.5">
-                    <CheckCircle size={16} weight="fill" className="text-[#eb2c1f] shrink-0 mt-0.5" />
+                    <CheckCircle size={16} weight="fill" className="text-[#ED251D] shrink-0 mt-0.5" />
                     <span>Deliver 100% defect-free welded joints verified via calibrated NDT testing.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <CheckCircle size={16} weight="fill" className="text-[#eb2c1f] shrink-0 mt-0.5" />
+                    <CheckCircle size={16} weight="fill" className="text-[#ED251D] shrink-0 mt-0.5" />
                     <span>Eliminate rework and material wastage through constructability reviews.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <CheckCircle size={16} weight="fill" className="text-[#eb2c1f] shrink-0 mt-0.5" />
+                    <CheckCircle size={16} weight="fill" className="text-[#ED251D] shrink-0 mt-0.5" />
                     <span>Ensure 100% calibration traceability for all measurement instruments.</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <CheckCircle size={16} weight="fill" className="text-[#eb2c1f] shrink-0 mt-0.5" />
+                    <CheckCircle size={16} weight="fill" className="text-[#ED251D] shrink-0 mt-0.5" />
                     <span>Achieve full pre-commissioning readiness and prompt milestone sign-offs.</span>
                   </li>
                 </ul>
@@ -114,15 +114,15 @@ export const QualityPolicyPage: React.FC<QualityPolicyPageProps> = ({ onOpenCont
             {qualityPillars.map((pillar, idx) => (
               <div
                 key={idx}
-                className="bg-white p-6 rounded-xs border border-[#e5e4de] shadow-2xs hover:border-[#141518] transition-all space-y-3"
+                className="bg-white p-6 rounded-xs border border-[#DCE3EF] shadow-2xs hover:border-[#071B49] transition-all space-y-3"
               >
-                <div className="font-mono text-xs font-bold text-[#eb2c1f]">
+                <div className="font-mono text-xs font-bold text-[#ED251D]">
                   0{idx + 1} //
                 </div>
-                <h4 className="text-sm font-black text-[#141518] font-heading uppercase">
+                <h4 className="text-sm font-black text-[#071B49] font-heading uppercase">
                   {pillar.title}
                 </h4>
-                <p className="text-xs text-[#5f636e] leading-relaxed font-sans">
+                <p className="text-xs text-[#65718A] leading-relaxed font-sans">
                   {pillar.description}
                 </p>
               </div>

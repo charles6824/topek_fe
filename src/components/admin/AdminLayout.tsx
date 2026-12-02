@@ -32,7 +32,6 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         }
       })
       .catch(() => {
-        // Not logged in or expired
         navigate('/admin/login');
       });
   }, [navigate]);
@@ -54,43 +53,43 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col md:flex-row font-sans">
+    <div className="min-h-screen bg-[#F4F6FA] text-[#17233F] flex flex-col md:flex-row font-sans">
       {/* Mobile Top Header */}
-      <div className="md:hidden bg-slate-900 border-b border-slate-800 p-4 flex items-center justify-between">
+      <div className="md:hidden bg-[#071B49] border-b border-[#142B78] p-4 flex items-center justify-between text-white">
         <div className="flex items-center gap-2.5">
           <img src="/gear-mark.png" alt="TOPEK" className="w-8 h-8 object-contain shrink-0" />
           <div>
             <span className="font-heading font-black text-sm text-white">TOPEK</span>
-            <span className="text-[10px] text-amber-400 font-bold ml-1">ADMIN CMS</span>
+            <span className="text-[10px] bg-[#ED251D] text-white font-bold ml-1.5 px-1.5 py-0.5 rounded">ADMIN CMS</span>
           </div>
         </div>
         <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="p-2 text-slate-300 hover:text-white"
+          className="p-2 text-blue-100 hover:text-white"
           aria-label="Toggle admin sidebar"
         >
           {sidebarOpen ? <X size={24} weight="bold" /> : <List size={24} weight="bold" />}
         </button>
       </div>
 
-      {/* Sidebar Navigation */}
+      {/* Deep Royal-Navy Sidebar Navigation */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-slate-900 border-r border-slate-800 flex flex-col justify-between p-5 transform transition-transform duration-300 md:translate-x-0 md:static ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-[#071B49] border-r border-[#142B78] flex flex-col justify-between p-5 transform transition-transform duration-300 md:translate-x-0 md:static text-white shadow-xl ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         <div className="space-y-6">
           {/* Brand Emblem */}
-          <div className="flex items-center gap-3 pb-5 border-b border-slate-800">
+          <div className="flex items-center gap-3 pb-5 border-b border-white/15">
             <img src="/gear-mark.png" alt="TOPEK" className="w-10 h-10 object-contain shrink-0" />
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="font-montserrat font-black text-lg text-white">TOPEK</span>
-                <span className="text-[9px] bg-red-950 text-red-300 px-1.5 py-0.5 rounded font-bold border border-red-800">
+                <span className="font-heading font-black text-lg text-white">TOPEK</span>
+                <span className="text-[9px] bg-[#ED251D] text-white px-1.5 py-0.5 rounded font-bold tracking-wider">
                   CMS
                 </span>
               </div>
-              <span className="text-[9px] font-bold tracking-widest text-slate-400 uppercase">
+              <span className="text-[9px] font-bold tracking-widest text-blue-200/80 uppercase">
                 CONSTRUCTION LTD
               </span>
             </div>
@@ -98,12 +97,12 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
 
           {/* Current User Card */}
           {currentUser && (
-            <div className="bg-slate-800/80 p-3 rounded-xl border border-slate-700/60 flex items-center gap-3">
-              <UserCircle size={32} weight="duotone" className="text-amber-400 shrink-0" />
+            <div className="bg-[#142B78]/75 p-3.5 rounded-xl border border-white/15 flex items-center gap-3">
+              <UserCircle size={32} weight="duotone" className="text-blue-200 shrink-0" />
               <div className="overflow-hidden">
                 <p className="text-xs font-bold text-white truncate">{currentUser.name}</p>
-                <p className="text-[10px] text-slate-400 truncate">{currentUser.email}</p>
-                <span className="inline-block mt-0.5 text-[9px] font-mono font-bold uppercase bg-amber-400/20 text-amber-300 px-1.5 py-0.2 rounded">
+                <p className="text-[10px] text-blue-200/80 truncate">{currentUser.email}</p>
+                <span className="inline-block mt-1 text-[9px] font-mono font-bold uppercase bg-[#293FAD] text-white px-1.5 py-0.5 rounded">
                   {currentUser.role}
                 </span>
               </div>
@@ -121,8 +120,8 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
                   onClick={() => setSidebarOpen(false)}
                   className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs font-bold tracking-wide transition-all ${
                     active
-                      ? 'bg-[#eb2c1f] text-white shadow-md'
-                      : 'text-slate-400 hover:text-white hover:bg-slate-800/70'
+                      ? 'bg-[#ED251D] text-white shadow-[0_6px_16px_rgba(237,37,29,0.35)]'
+                      : 'text-blue-100/80 hover:text-white hover:bg-[#142B78]/80'
                   }`}
                 >
                   {item.icon}
@@ -134,10 +133,10 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         </div>
 
         {/* Sidebar Footer Actions */}
-        <div className="pt-6 border-t border-slate-800 space-y-2">
+        <div className="pt-6 border-t border-white/15 space-y-2">
           <Link
             to="/"
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold text-blue-100/85 hover:text-white hover:bg-[#142B78]/80 transition-colors"
           >
             <Globe size={18} weight="bold" />
             <span>View Public Site</span>
@@ -145,7 +144,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
 
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold text-red-400 hover:text-white hover:bg-red-950/80 transition-colors cursor-pointer"
+            className="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold text-red-300 hover:text-white hover:bg-[#ED251D]/85 transition-colors cursor-pointer"
           >
             <SignOut size={18} weight="bold" />
             <span>Secure Sign Out</span>
@@ -153,7 +152,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         </div>
       </aside>
 
-      {/* Main Content Area */}
+      {/* Main Content Area (Clean Cool Light Canvas) */}
       <main className="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
         <div className="max-w-7xl mx-auto">
           {children}

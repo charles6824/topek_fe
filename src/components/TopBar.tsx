@@ -18,7 +18,7 @@ interface TopBarProps {
 
 export const TopBar: React.FC<TopBarProps> = () => {
   return (
-    <div className="bg-[#0b1626] text-[#cbd5e1] text-[11px] sm:text-xs py-2 sm:py-2.5 border-b border-white/10 transition-all font-sans select-none">
+    <div className="bg-[#071B49] text-[#cbd5e1] text-[11px] sm:text-xs py-2 sm:py-2.5 border-b border-white/10 transition-all font-sans select-none">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
           {/* Left Contact & Address items */}

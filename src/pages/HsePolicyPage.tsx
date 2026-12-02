@@ -36,7 +36,7 @@ export const HsePolicyPage: React.FC<HsePolicyPageProps> = ({ onOpenContact }) =
   ];
 
   return (
-    <div className="bg-[#faf9f6]">
+    <div className="bg-[#F4F6FA]">
       <PageBanner
         title="Health, Safety & Environment"
         titleAccent="Zero Incident Culture"
@@ -49,33 +49,33 @@ export const HsePolicyPage: React.FC<HsePolicyPageProps> = ({ onOpenContact }) =
         bgImage="/assets/projects/hero-pipeline-sunset.png"
       />
 
-      <section className="py-20 sm:py-28 bg-[#faf9f6] border-b border-[#e5e4de]">
+      <section className="py-20 sm:py-28 bg-[#F4F6FA] border-b border-[#DCE3EF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {/* Main Statement */}
           <div className="max-w-3xl mb-16">
             <div className="flex items-center gap-2 mb-3">
-              <div className="w-1.5 h-1.5 bg-[#eb2c1f]"></div>
-              <span className="font-mono text-[11px] font-semibold text-[#8a8d98] uppercase tracking-[0.2em]">
+              <div className="w-1.5 h-1.5 bg-[#ED251D]"></div>
+              <span className="font-mono text-[11px] font-semibold text-[#293FAD] uppercase tracking-[0.2em]">
                 Statutory HSE Mandate
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-black uppercase text-[#141518] font-heading tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl font-black uppercase text-[#071B49] font-heading tracking-tight leading-tight">
               SAFETY IS AN INTEGRAL ENGINEERING DISCIPLINE.
             </h2>
-            <div className="w-12 h-1 bg-[#eb2c1f] mt-4 mb-4"></div>
-            <p className="text-sm sm:text-base text-[#555861] leading-relaxed font-sans">
+            <div className="w-12 h-1 bg-[#ED251D] mt-4 mb-4"></div>
+            <p className="text-sm sm:text-base text-[#65718A] leading-relaxed font-sans">
               It is the primary policy of TOPEK Construction Limited to execute all construction, heavy civil, pipeline installation, and project management operations ensuring that the health, safety, and welfare of our workforce, host communities, and stakeholders are safeguarded without exception.
             </p>
           </div>
 
           {/* 3 Core HSE Pillars */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-16">
-            <div className="bg-[#141518] text-white p-8 rounded-xs border border-[#23252a] shadow-md space-y-4">
-              <div className="w-12 h-12 rounded-xs bg-[#1e2025] border border-[#2e3138] flex items-center justify-center text-[#eb2c1f]">
+            <div className="bg-[#071B49] text-white p-8 rounded-xs border border-[#142B78] shadow-md space-y-4">
+              <div className="w-12 h-12 rounded-xs bg-[#142B78] border border-[#293FAD] flex items-center justify-center text-[#ED251D]">
                 <Heartbeat size={28} weight="bold" />
               </div>
               <div className="space-y-1">
-                <span className="font-mono text-[10px] text-[#8a8d98] uppercase tracking-wider">Pillar 01</span>
+                <span className="font-mono text-[10px] text-[#293FAD] uppercase tracking-wider">Pillar 01</span>
                 <h3 className="text-lg font-black uppercase font-heading text-white">
                   Occupational Health
                 </h3>
@@ -85,7 +85,7 @@ export const HsePolicyPage: React.FC<HsePolicyPageProps> = ({ onOpenContact }) =
               </p>
             </div>
 
-            <div className="bg-[#eb2c1f] text-white p-8 rounded-xs shadow-md space-y-4">
+            <div className="bg-[#ED251D] text-white p-8 rounded-xs shadow-md space-y-4">
               <div className="w-12 h-12 rounded-xs bg-[#9f0e19] flex items-center justify-center text-white">
                 <ShieldCheck size={28} weight="bold" />
               </div>
@@ -100,12 +100,12 @@ export const HsePolicyPage: React.FC<HsePolicyPageProps> = ({ onOpenContact }) =
               </p>
             </div>
 
-            <div className="bg-[#1e2025] text-white p-8 rounded-xs border border-[#2e3138] shadow-md space-y-4">
-              <div className="w-12 h-12 rounded-xs bg-[#141518] border border-[#2e3138] flex items-center justify-center text-[#2b7a3a]">
+            <div className="bg-[#142B78] text-white p-8 rounded-xs border border-[#293FAD] shadow-md space-y-4">
+              <div className="w-12 h-12 rounded-xs bg-[#071B49] border border-[#293FAD] flex items-center justify-center text-[#2b7a3a]">
                 <FirstAid size={28} weight="bold" />
               </div>
               <div className="space-y-1">
-                <span className="font-mono text-[10px] text-[#8a8d98] uppercase tracking-wider">Pillar 03</span>
+                <span className="font-mono text-[10px] text-[#293FAD] uppercase tracking-wider">Pillar 03</span>
                 <h3 className="text-lg font-black uppercase font-heading text-white">
                   Environmental Integrity
                 </h3>
@@ -117,27 +117,27 @@ export const HsePolicyPage: React.FC<HsePolicyPageProps> = ({ onOpenContact }) =
           </div>
 
           {/* Golden Safety Rules Grid */}
-          <div className="border border-[#e5e4de] rounded-xs p-7 sm:p-10 bg-white shadow-2xs">
+          <div className="border border-[#DCE3EF] rounded-xs p-7 sm:p-10 bg-white shadow-2xs">
             <div className="max-w-2xl mb-8">
               <div className="flex items-center gap-2 mb-2">
-                <Warning size={16} className="text-[#eb2c1f]" weight="bold" />
-                <span className="font-mono text-[11px] font-semibold text-[#8a8d98] uppercase tracking-widest">
+                <Warning size={16} className="text-[#ED251D]" weight="bold" />
+                <span className="font-mono text-[11px] font-semibold text-[#293FAD] uppercase tracking-widest">
                   Standard Operating Procedures
                 </span>
               </div>
-              <h3 className="text-xl sm:text-2xl font-black uppercase text-[#141518] font-heading">
+              <h3 className="text-xl sm:text-2xl font-black uppercase text-[#071B49] font-heading">
                 Operational Safety Protocols
               </h3>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {policyRules.map((rule, idx) => (
-                <div key={idx} className="bg-[#faf9f6] p-6 rounded-xs border border-[#e5e4de] space-y-2">
-                  <div className="flex items-center gap-2 text-xs font-black uppercase text-[#141518] font-heading">
-                    <CheckCircle size={16} weight="fill" className="text-[#eb2c1f] shrink-0" />
+                <div key={idx} className="bg-[#F4F6FA] p-6 rounded-xs border border-[#DCE3EF] space-y-2">
+                  <div className="flex items-center gap-2 text-xs font-black uppercase text-[#071B49] font-heading">
+                    <CheckCircle size={16} weight="fill" className="text-[#ED251D] shrink-0" />
                     <span>{rule.title}</span>
                   </div>
-                  <p className="text-xs sm:text-sm text-[#5f636e] leading-relaxed font-sans">
+                  <p className="text-xs sm:text-sm text-[#65718A] leading-relaxed font-sans">
                     {rule.desc}
                   </p>
                 </div>

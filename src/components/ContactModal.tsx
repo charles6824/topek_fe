@@ -70,22 +70,22 @@ export const ContactModal: React.FC<ContactModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#141518]/85 backdrop-blur-sm animate-fade-in overflow-y-auto">
-      <div className="relative w-full max-w-lg sm:max-w-xl bg-white rounded-xs shadow-2xl overflow-hidden border border-[#23252a] my-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#071B49]/85 backdrop-blur-sm animate-fade-in overflow-y-auto">
+      <div className="relative w-full max-w-lg sm:max-w-xl bg-white rounded-xs shadow-2xl overflow-hidden border border-[#142B78] my-auto">
         {/* Modal Header */}
-        <div className="bg-[#141518] text-white px-5 sm:px-6 py-4 flex items-center justify-between border-b border-[#23252a]">
+        <div className="bg-[#071B49] text-white px-5 sm:px-6 py-4 flex items-center justify-between border-b border-[#142B78]">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xs bg-[#1e2025] flex items-center justify-center border border-[#2e3138]">
+            <div className="w-9 h-9 rounded-xs bg-[#142B78] flex items-center justify-center border border-[#293FAD]">
               <div className="relative w-4.5 h-4.5 flex flex-col items-center justify-center">
                 <div className="w-4.5 h-1.5 bg-white"></div>
                 <div className="w-1.5 h-3 bg-white"></div>
-                <div className="absolute top-0 right-0 w-1.5 h-1.5 bg-[#eb2c1f]"></div>
+                <div className="absolute top-0 right-0 w-1.5 h-1.5 bg-[#ED251D]"></div>
               </div>
             </div>
             <div>
               <h3 className="text-sm sm:text-base font-bold uppercase tracking-tight font-heading flex items-center gap-2">
                 <span>Request Project RFQ</span>
-                <span className="text-[10px] bg-[#1e2025] text-[#e5e4de] px-1.5 py-0.5 rounded-xs font-mono border border-[#2e3138]">
+                <span className="text-[10px] bg-[#142B78] text-[#DCE3EF] px-1.5 py-0.5 rounded-xs font-mono border border-[#293FAD]">
                   CAC {COMPANY_INFO.cacNumber}
                 </span>
               </h3>
@@ -108,7 +108,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
           {submitted ? (
             <div className="text-center py-6 sm:py-8 space-y-4">
               <CheckCircle size={56} weight="duotone" className="text-emerald-500 mx-auto" />
-              <h4 className="text-lg sm:text-xl font-bold text-[#1b2a4a] font-montserrat">
+              <h4 className="text-lg sm:text-xl font-bold text-[#071B49] font-montserrat">
                 Project RFQ Received!
               </h4>
               <p className="text-xs sm:text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
@@ -117,7 +117,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
               <div className="pt-2">
                 <button
                   onClick={handleReset}
-                  className="bg-[#eb2c1f] text-white px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-[#c81e12] transition-colors shadow-md cursor-pointer"
+                  className="bg-[#ED251D] text-white px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider hover:bg-[#C91D18] transition-colors shadow-md cursor-pointer"
                 >
                   Close Window
                 </button>
@@ -127,7 +127,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
             <form onSubmit={handleSubmit} className="space-y-3.5">
               {errorMessage && (
                 <div className="p-3 bg-red-50 border border-red-200 rounded-xl flex items-center gap-2 text-xs text-red-700">
-                  <WarningCircle size={18} weight="fill" className="shrink-0 text-[#eb2c1f]" />
+                  <WarningCircle size={18} weight="fill" className="shrink-0 text-[#ED251D]" />
                   <span>{errorMessage}</span>
                 </div>
               )}
@@ -143,7 +143,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     value={formData.fullName}
                     onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                     placeholder="Engr. / Alhaji / Chief ..."
-                    className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#eb2c1f] focus:ring-1 focus:ring-[#eb2c1f]"
+                    className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#ED251D] focus:ring-1 focus:ring-[#ED251D]"
                   />
                 </div>
 
@@ -157,7 +157,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="client@corporate.com"
-                    className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#eb2c1f] focus:ring-1 focus:ring-[#eb2c1f]"
+                    className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#ED251D] focus:ring-1 focus:ring-[#ED251D]"
                   />
                 </div>
               </div>
@@ -173,7 +173,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="+234 803 000 0000"
-                    className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#eb2c1f] focus:ring-1 focus:ring-[#eb2c1f]"
+                    className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#ED251D] focus:ring-1 focus:ring-[#ED251D]"
                   />
                 </div>
 
@@ -186,7 +186,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                     value={formData.organization}
                     onChange={(e) => setFormData({ ...formData, organization: e.target.value })}
                     placeholder="Company or Government Agency"
-                    className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#eb2c1f] focus:ring-1 focus:ring-[#eb2c1f]"
+                    className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#ED251D] focus:ring-1 focus:ring-[#ED251D]"
                   />
                 </div>
               </div>
@@ -199,7 +199,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   <select
                     value={formData.divisionInterest}
                     onChange={(e) => setFormData({ ...formData, divisionInterest: e.target.value })}
-                    className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#eb2c1f] focus:ring-1 focus:ring-[#eb2c1f] bg-white text-slate-800"
+                    className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#ED251D] focus:ring-1 focus:ring-[#ED251D] bg-white text-slate-800"
                   >
                     <option value="">-- Select Division --</option>
                     {DIVISIONS.map((d) => (
@@ -217,7 +217,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   <select
                     value={formData.budget}
                     onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
-                    className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#eb2c1f] focus:ring-1 focus:ring-[#eb2c1f] bg-white text-slate-800"
+                    className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#ED251D] focus:ring-1 focus:ring-[#ED251D] bg-white text-slate-800"
                   >
                     <option value="">-- Select Scope Size --</option>
                     <option value="Under ₦50M">Under ₦50 Million</option>
@@ -238,7 +238,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Provide project site location, timeline, and engineering specifications..."
-                  className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#eb2c1f] focus:ring-1 focus:ring-[#eb2c1f] resize-none"
+                  className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:border-[#ED251D] focus:ring-1 focus:ring-[#ED251D] resize-none"
                 ></textarea>
               </div>
 
@@ -253,7 +253,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex items-center gap-1.5 bg-[#eb2c1f] hover:bg-[#c81e12] text-white px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors shadow-md disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 bg-[#ED251D] hover:bg-[#C91D18] text-white px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors shadow-md disabled:opacity-50 cursor-pointer"
                 >
                   {loading ? (
                     <span>Submitting to Database...</span>

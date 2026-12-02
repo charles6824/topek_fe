@@ -27,38 +27,38 @@ export const WhoWeArePage: React.FC<WhoWeArePageProps> = ({ onOpenContact }) => 
       />
 
       {/* Main Profile Section */}
-      <section className="py-20 sm:py-28 bg-[#faf9f6] border-b border-[#e5e4de]">
+      <section className="py-20 sm:py-28 bg-[#F4F6FA] border-b border-[#DCE3EF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             <div className="lg:col-span-7 space-y-6">
               <div className="flex items-center gap-2">
-                <div className="w-1.5 h-1.5 bg-[#eb2c1f]"></div>
-                <span className="font-mono text-[11px] font-semibold text-[#8a8d98] uppercase tracking-[0.2em]">
+                <div className="w-1.5 h-1.5 bg-[#ED251D]"></div>
+                <span className="font-mono text-[11px] font-semibold text-[#293FAD] uppercase tracking-[0.2em]">
                   Corporate Governance · CAC RC: {COMPANY_INFO.cacNumber}
                 </span>
               </div>
 
-              <h2 className="text-3xl sm:text-4xl font-black uppercase text-[#141518] font-heading tracking-tight leading-tight">
+              <h2 className="text-3xl sm:text-4xl font-black uppercase text-[#071B49] font-heading tracking-tight leading-tight">
                 PIONEERING NIGERIAN INFRASTRUCTURE WITH RIGOR & SCALE.
               </h2>
-              <div className="w-12 h-1 bg-[#eb2c1f]"></div>
+              <div className="w-12 h-1 bg-[#ED251D]"></div>
 
-              <p className="text-sm sm:text-base text-[#555861] leading-relaxed font-sans">
+              <p className="text-sm sm:text-base text-[#65718A] leading-relaxed font-sans">
                 {COMPANY_INFO.about}
               </p>
 
-              <p className="text-sm text-[#5f636e] leading-relaxed font-sans">
+              <p className="text-sm text-[#65718A] leading-relaxed font-sans">
                 {COMPANY_INFO.history}
               </p>
 
               {/* Pillars Box */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="p-4 rounded-xs bg-white border border-[#e5e4de] flex items-start gap-3 shadow-2xs">
-                  <div className="p-2.5 rounded-xs bg-[#f5f4f0] text-[#eb2c1f] shrink-0 border border-[#e5e4de]">
+                <div className="p-4 rounded-xs bg-white border border-[#DCE3EF] flex items-start gap-3 shadow-2xs">
+                  <div className="p-2.5 rounded-xs bg-[#E9EEF7] text-[#ED251D] shrink-0 border border-[#DCE3EF]">
                     <HardHat size={22} weight="fill" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold uppercase text-[#141518] font-heading">
+                    <h4 className="text-xs font-bold uppercase text-[#071B49] font-heading">
                       100% Indigenous Nigerian Equity
                     </h4>
                     <p className="text-xs text-[#71717a] mt-1 font-sans">
@@ -67,12 +67,12 @@ export const WhoWeArePage: React.FC<WhoWeArePageProps> = ({ onOpenContact }) => 
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xs bg-white border border-[#e5e4de] flex items-start gap-3 shadow-2xs">
-                  <div className="p-2.5 rounded-xs bg-[#f5f4f0] text-[#141518] shrink-0 border border-[#e5e4de]">
+                <div className="p-4 rounded-xs bg-white border border-[#DCE3EF] flex items-start gap-3 shadow-2xs">
+                  <div className="p-2.5 rounded-xs bg-[#E9EEF7] text-[#071B49] shrink-0 border border-[#DCE3EF]">
                     <Truck size={22} weight="fill" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold uppercase text-[#141518] font-heading">
+                    <h4 className="text-xs font-bold uppercase text-[#071B49] font-heading">
                       Owned Fleet (70+ Units)
                     </h4>
                     <p className="text-xs text-[#71717a] mt-1 font-sans">
@@ -84,15 +84,15 @@ export const WhoWeArePage: React.FC<WhoWeArePageProps> = ({ onOpenContact }) => 
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative rounded-xs overflow-hidden shadow-lg border border-[#23252a] group bg-[#141518]">
+              <div className="relative rounded-2xl overflow-hidden shadow-xl border border-[#DCE3EF] group bg-[#071B49]">
                 <img
-                  src="/assets/projects/lindner-school/WhatsApp Image 2026-10-10 at 11.45.54 AM.jpeg"
+                  src="/assets/projects/lindner-school/lindner-building.jpg"
                   alt="TOPEK Construction Project Site"
                   className="w-full h-auto object-cover transform group-hover:scale-105 transition-transform duration-700 min-h-[380px]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#141518]/90 via-[#141518]/30 to-transparent flex items-end p-6">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#071B49]/92 via-[#071B49]/30 to-transparent flex items-end p-6">
                   <div className="text-white space-y-1">
-                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#c27803]">
+                    <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-blue-200">
                       Institutional Campus
                     </span>
                     <h3 className="text-base sm:text-lg font-bold font-heading uppercase text-white">
@@ -116,31 +116,31 @@ export const WhoWeArePage: React.FC<WhoWeArePageProps> = ({ onOpenContact }) => 
       <MissionVisionSection />
 
       {/* 8 Divisions Grid Preview */}
-      <section className="py-16 sm:py-24 bg-[#faf9f6] border-t border-[#e5e4de]">
+      <section className="py-16 sm:py-24 bg-[#F4F6FA] border-t border-[#DCE3EF]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl mb-12">
             <div className="flex items-center gap-2 mb-2">
-              <div className="w-1.5 h-1.5 bg-[#eb2c1f]"></div>
-              <span className="font-mono text-[11px] font-semibold text-[#8a8d98] uppercase tracking-[0.2em]">
+              <div className="w-1.5 h-1.5 bg-[#ED251D]"></div>
+              <span className="font-mono text-[11px] font-semibold text-[#293FAD] uppercase tracking-[0.2em]">
                 Multidisciplinary Vertical Integration
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black uppercase text-[#141518] font-heading">
+            <h2 className="text-2xl sm:text-3xl font-black uppercase text-[#071B49] font-heading">
               8 Specialized Divisions
             </h2>
-            <div className="w-12 h-1 bg-[#eb2c1f] mt-3"></div>
+            <div className="w-12 h-1 bg-[#ED251D] mt-3"></div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {DIVISIONS.map((d) => (
-              <div key={d.id} className="bg-white p-5 rounded-xs border border-[#e5e4de] hover:border-[#141518] shadow-2xs transition-colors">
-                <span className="text-[10px] font-mono font-bold text-[#c27803] block mb-1">
+              <div key={d.id} className="bg-white p-5 rounded-xs border border-[#DCE3EF] hover:border-[#071B49] shadow-2xs transition-colors">
+                <span className="text-[10px] font-mono font-bold text-[#293FAD] block mb-1">
                   DIVISION 0{d.number}
                 </span>
-                <h4 className="text-sm font-bold text-[#141518] font-heading mb-1 truncate">
+                <h4 className="text-sm font-bold text-[#071B49] font-heading mb-1 truncate">
                   {d.title}
                 </h4>
-                <p className="text-xs text-[#5f636e] line-clamp-2 font-sans">
+                <p className="text-xs text-[#65718A] line-clamp-2 font-sans">
                   {d.shortDescription}
                 </p>
               </div>

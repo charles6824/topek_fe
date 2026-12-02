@@ -23,7 +23,7 @@ export const HeroSlider: React.FC = () => {
 
   return (
     <div
-      className="relative w-full bg-[#0c1524] select-none group"
+      className="relative w-full bg-[#071B49] select-none group"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -39,16 +39,16 @@ export const HeroSlider: React.FC = () => {
                 isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'
               }`}
             >
-              {/* Background Image with Cinematic Sunset / Operational Lighting */}
+              {/* Background Image with Royal-Blue Corporate Overlay */}
               <div
                 className={`absolute inset-0 bg-cover bg-center transition-transform duration-7000 ease-out ${
                   isActive ? 'scale-105' : 'scale-100'
                 }`}
                 style={{ backgroundImage: `url("${slide.image}")` }}
               >
-                {/* Left-side dark gradient to ensure high readability of typography */}
-                <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-transparent"></div>
-                <div className="absolute inset-0 bg-black/20"></div>
+                {/* Royal-blue & deep-navy left gradient for high readability and brand alignment */}
+                <div className="absolute inset-0 bg-gradient-to-r from-[#071B49]/94 via-[#142B78]/72 to-[#071B49]/25"></div>
+                <div className="absolute inset-0 bg-[#071B49]/15"></div>
               </div>
 
               {/* Slide Content Layout */}
@@ -59,23 +59,23 @@ export const HeroSlider: React.FC = () => {
                     isActive ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
                   }`}
                 >
-                  {/* Eyebrow Tag with Red Vertical Accent */}
-                  <div className="flex items-center gap-2 mb-3.5">
-                    <span className="w-1 h-4 sm:h-5 bg-[#eb2c1f] inline-block rounded-full"></span>
-                    <span className="font-sans text-xs sm:text-[13px] font-bold uppercase tracking-[0.2em] text-white/95">
+                  {/* Eyebrow Tag with Red Accent */}
+                  <div className="flex items-center gap-2.5 mb-3.5">
+                    <span className="w-6 h-1 bg-[#ED251D] inline-block rounded-full"></span>
+                    <span className="font-sans text-xs sm:text-[13px] font-bold uppercase tracking-[0.22em] text-blue-100">
                       {slide.lead || 'BUILDING A STRONGER TOMORROW'}
                     </span>
                   </div>
 
-                  {/* Main Headline (Natural Title Case, NOT all-caps) */}
-                  <h1 className="text-3xl sm:text-5xl lg:text-[62px] font-extrabold tracking-tight leading-[1.1] font-sans text-white">
+                  {/* Main Headline */}
+                  <h1 className="text-3xl sm:text-5xl lg:text-[60px] font-extrabold tracking-tight leading-[1.08] font-sans text-white">
                     <span>{slide.highlight}</span>
                     <br />
-                    <span className="text-[#eb2c1f]">{slide.sub}</span>
+                    <span className="text-[#ED251D]">{slide.sub}</span>
                   </h1>
 
                   {/* Scope Paragraph */}
-                  <p className="text-sm sm:text-base text-gray-200 mt-4 mb-7 font-normal leading-relaxed max-w-lg">
+                  <p className="text-sm sm:text-base text-blue-100/90 mt-4 mb-7 font-normal leading-relaxed max-w-lg">
                     {slide.description}
                   </p>
 
@@ -83,7 +83,7 @@ export const HeroSlider: React.FC = () => {
                   <div className="flex flex-wrap items-center gap-3.5">
                     <Link
                       to={slide.ctaPath}
-                      className="group/btn inline-flex items-center gap-2 bg-[#eb2c1f] hover:bg-[#c81e12] text-white font-bold text-xs sm:text-sm tracking-wider uppercase px-6 sm:px-7 py-3.5 rounded-md shadow-lg transition-all duration-200"
+                      className="group/btn inline-flex items-center gap-2 bg-[#ED251D] hover:bg-[#C91D18] text-white font-bold text-xs sm:text-sm tracking-wider uppercase px-6 sm:px-7 py-3.5 rounded-lg shadow-[0_10px_24px_rgba(237,37,29,0.35)] transition-all duration-200"
                     >
                       <span>{slide.ctaText}</span>
                       <ArrowRight size={15} weight="bold" className="transform group-hover/btn:translate-x-1.5 transition-transform duration-200" />
@@ -91,27 +91,27 @@ export const HeroSlider: React.FC = () => {
 
                     <Link
                       to={slide.secondaryCtaPath || '/contact'}
-                      className="inline-flex items-center gap-2 bg-[#0c1524]/60 hover:bg-[#0c1524]/90 text-white font-bold text-xs sm:text-sm tracking-wider uppercase px-6 sm:px-7 py-3.5 rounded-md border border-white/30 backdrop-blur-xs transition-all duration-200"
+                      className="inline-flex items-center gap-2 bg-[#071B49]/55 hover:bg-white hover:text-[#071B49] text-white font-bold text-xs sm:text-sm tracking-wider uppercase px-6 sm:px-7 py-3.5 rounded-lg border border-white/40 backdrop-blur-xs transition-all duration-200"
                     >
                       <span>{slide.secondaryCtaText || 'REQUEST CONSULTATION'}</span>
                     </Link>
                   </div>
                 </div>
 
-                {/* Right Column: Floating Dark Feature Card (Unobstructed) */}
-                <div className="hidden lg:flex w-64 xl:w-72 bg-[#0c1524]/90 backdrop-blur-md rounded-md p-6 border border-white/15 shadow-2xl flex-col space-y-5 shrink-0">
+                {/* Right Column: Floating Deep-Navy Feature Card */}
+                <div className="hidden lg:flex w-64 xl:w-72 bg-[#071B49]/88 backdrop-blur-md rounded-2xl p-6 border border-white/15 shadow-[0_20px_50px_rgba(7,27,73,0.45)] flex-col space-y-5 shrink-0">
                   <Link
                     to="/services#construction-civil-engineering"
-                    className="flex items-center gap-3.5 pb-4 border-b border-white/10 text-white group/item hover:translate-x-1 transition-transform"
+                    className="flex items-center gap-3.5 pb-4 border-b border-white/15 text-white group/item hover:translate-x-1 transition-transform"
                   >
-                    <div className="w-10 h-10 rounded-xs bg-white/10 border border-white/15 flex items-center justify-center text-white shrink-0 group-hover/item:bg-[#eb2c1f] group-hover/item:border-[#eb2c1f] group-hover/item:scale-110 group-hover/item:shadow-[0_0_15px_rgba(235,44,31,0.5)] transition-all duration-300">
-                      <HardHat size={22} weight="duotone" className="transition-transform duration-300 group-hover/item:scale-110" />
+                    <div className="w-10 h-10 rounded-xl bg-[#293FAD]/55 border border-white/15 flex items-center justify-center text-white shrink-0 group-hover/item:bg-[#ED251D] group-hover/item:border-[#ED251D] group-hover/item:scale-110 transition-all duration-300">
+                      <HardHat size={22} weight="duotone" />
                     </div>
                     <div className="text-left">
-                      <span className="text-xs font-bold uppercase tracking-wider text-white block group-hover/item:text-[#eb2c1f] transition-colors">
+                      <span className="text-xs font-bold uppercase tracking-wider text-white block group-hover/item:text-blue-200 transition-colors">
                         CIVIL
                       </span>
-                      <span className="text-xs font-bold uppercase tracking-wider text-white block group-hover/item:text-[#eb2c1f] transition-colors">
+                      <span className="text-xs font-bold uppercase tracking-wider text-white block group-hover/item:text-blue-200 transition-colors">
                         ENGINEERING
                       </span>
                     </div>
@@ -119,16 +119,16 @@ export const HeroSlider: React.FC = () => {
 
                   <Link
                     to="/services"
-                    className="flex items-center gap-3.5 pb-4 border-b border-white/10 text-white group/item hover:translate-x-1 transition-transform"
+                    className="flex items-center gap-3.5 pb-4 border-b border-white/15 text-white group/item hover:translate-x-1 transition-transform"
                   >
-                    <div className="w-10 h-10 rounded-xs bg-white/10 border border-white/15 flex items-center justify-center text-white shrink-0 group-hover/item:bg-[#eb2c1f] group-hover/item:border-[#eb2c1f] group-hover/item:scale-110 group-hover/item:shadow-[0_0_15px_rgba(235,44,31,0.5)] transition-all duration-300">
-                      <Wrench size={22} weight="duotone" className="transition-transform duration-300 group-hover/item:scale-110" />
+                    <div className="w-10 h-10 rounded-xl bg-[#293FAD]/55 border border-white/15 flex items-center justify-center text-white shrink-0 group-hover/item:bg-[#ED251D] group-hover/item:border-[#ED251D] group-hover/item:scale-110 transition-all duration-300">
+                      <Wrench size={22} weight="duotone" />
                     </div>
                     <div className="text-left">
-                      <span className="text-xs font-bold uppercase tracking-wider text-white block group-hover/item:text-[#eb2c1f] transition-colors">
+                      <span className="text-xs font-bold uppercase tracking-wider text-white block group-hover/item:text-blue-200 transition-colors">
                         PIPELINE
                       </span>
-                      <span className="text-xs font-bold uppercase tracking-wider text-white block group-hover/item:text-[#eb2c1f] transition-colors">
+                      <span className="text-xs font-bold uppercase tracking-wider text-white block group-hover/item:text-blue-200 transition-colors">
                         CONSTRUCTION
                       </span>
                     </div>
@@ -136,16 +136,16 @@ export const HeroSlider: React.FC = () => {
 
                   <Link
                     to="/services"
-                    className="flex items-center gap-3.5 pb-4 border-b border-white/10 text-white group/item hover:translate-x-1 transition-transform"
+                    className="flex items-center gap-3.5 pb-4 border-b border-white/15 text-white group/item hover:translate-x-1 transition-transform"
                   >
-                    <div className="w-10 h-10 rounded-xs bg-white/10 border border-white/15 flex items-center justify-center text-white shrink-0 group-hover/item:bg-[#eb2c1f] group-hover/item:border-[#eb2c1f] group-hover/item:scale-110 group-hover/item:shadow-[0_0_15px_rgba(235,44,31,0.5)] transition-all duration-300">
-                      <GearSix size={22} weight="duotone" className="transition-transform duration-300 group-hover/item:scale-110" />
+                    <div className="w-10 h-10 rounded-xl bg-[#293FAD]/55 border border-white/15 flex items-center justify-center text-white shrink-0 group-hover/item:bg-[#ED251D] group-hover/item:border-[#ED251D] group-hover/item:scale-110 transition-all duration-300">
+                      <GearSix size={22} weight="duotone" />
                     </div>
                     <div className="text-left">
-                      <span className="text-xs font-bold uppercase tracking-wider text-white block group-hover/item:text-[#eb2c1f] transition-colors">
+                      <span className="text-xs font-bold uppercase tracking-wider text-white block group-hover/item:text-blue-200 transition-colors">
                         EPC
                       </span>
-                      <span className="text-xs font-bold uppercase tracking-wider text-white block group-hover/item:text-[#eb2c1f] transition-colors">
+                      <span className="text-xs font-bold uppercase tracking-wider text-white block group-hover/item:text-blue-200 transition-colors">
                         SOLUTIONS
                       </span>
                     </div>
@@ -155,14 +155,14 @@ export const HeroSlider: React.FC = () => {
                     to="/hse-policy"
                     className="flex items-center gap-3.5 text-white group/item hover:translate-x-1 transition-transform"
                   >
-                    <div className="w-10 h-10 rounded-xs bg-white/10 border border-white/15 flex items-center justify-center text-white shrink-0 group-hover/item:bg-[#eb2c1f] group-hover/item:border-[#eb2c1f] group-hover/item:scale-110 group-hover/item:shadow-[0_0_15px_rgba(235,44,31,0.5)] transition-all duration-300">
-                      <ShieldCheck size={22} weight="duotone" className="transition-transform duration-300 group-hover/item:scale-110" />
+                    <div className="w-10 h-10 rounded-xl bg-[#293FAD]/55 border border-white/15 flex items-center justify-center text-white shrink-0 group-hover/item:bg-[#ED251D] group-hover/item:border-[#ED251D] group-hover/item:scale-110 transition-all duration-300">
+                      <ShieldCheck size={22} weight="duotone" />
                     </div>
                     <div className="text-left">
-                      <span className="text-xs font-bold uppercase tracking-wider text-white block group-hover/item:text-[#eb2c1f] transition-colors">
+                      <span className="text-xs font-bold uppercase tracking-wider text-white block group-hover/item:text-blue-200 transition-colors">
                         SAFETY &
                       </span>
-                      <span className="text-xs font-bold uppercase tracking-wider text-white block group-hover/item:text-[#eb2c1f] transition-colors">
+                      <span className="text-xs font-bold uppercase tracking-wider text-white block group-hover/item:text-blue-200 transition-colors">
                         QUALITY FIRST
                       </span>
                     </div>
@@ -174,23 +174,30 @@ export const HeroSlider: React.FC = () => {
         })}
 
         {/* Slide Indicator Dots Centered at Bottom */}
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2">
           {HERO_SLIDES.map((_, idx) => (
             <button
               key={idx}
               onClick={() => setCurrent(idx)}
               aria-label={`Go to slide ${idx + 1}`}
-              className={`h-1.5 transition-all duration-300 rounded-full cursor-pointer ${
-                current === idx ? 'w-8 bg-[#eb2c1f]' : 'w-2 bg-white/40 hover:bg-white/70'
+              className={`h-2 transition-all duration-300 rounded-full cursor-pointer ${
+                current === idx ? 'w-8 bg-[#ED251D]' : 'w-2 bg-white/45 hover:bg-white/80'
               }`}
             />
           ))}
         </div>
+
+        {/* Subtle Brand Red Bottom-Left Diagonal Transition Accent */}
+        <div className="absolute bottom-0 left-0 w-72 sm:w-96 pointer-events-none z-20 leading-none">
+          <svg viewBox="0 0 400 26" preserveAspectRatio="none" className="w-full h-4 sm:h-5 block">
+            <polygon points="0,0 240,26 0,26" fill="#ED251D" />
+          </svg>
+        </div>
       </div>
 
-      {/* Full-width Stats Strip Docked Cleanly at Bottom */}
-      <div className="w-full bg-white border-t border-b border-gray-200 py-6 px-4 sm:px-6 lg:px-8 shadow-sm">
-        <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-gray-200">
+      {/* Royal-Blue Trust & Statistics Strip Docked at Bottom */}
+      <div className="w-full bg-gradient-to-r from-[#071B49] via-[#142B78] to-[#071B49] border-t border-white/15 py-6 px-4 sm:px-6 lg:px-8 shadow-md">
+        <div className="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 divide-y sm:divide-y-0 sm:divide-x divide-white/15">
           {COMPANY_INFO.stats.map((stat, i) => {
             const words = stat.label.split(' ');
             const mid = Math.ceil(words.length / 2);
@@ -202,12 +209,12 @@ export const HeroSlider: React.FC = () => {
                 key={i}
                 className="pt-3 sm:pt-0 sm:px-4 flex items-center justify-center gap-3.5 first:pl-0 last:pr-0"
               >
-                <span className="text-3xl sm:text-4xl font-extrabold text-[#eb2c1f] font-heading tracking-tight shrink-0">
+                <span className="text-3xl sm:text-4xl font-extrabold text-white font-heading tracking-tight shrink-0">
                   {stat.value}
                 </span>
-                <div className="text-[10px] sm:text-[11px] font-bold text-slate-700 uppercase tracking-wider leading-tight text-left">
+                <div className="text-[10px] sm:text-[11px] font-bold text-blue-100 uppercase tracking-wider leading-tight text-left">
                   <span>{line1}</span>
-                  {line2 && <span className="block text-slate-500 mt-0.5">{line2}</span>}
+                  {line2 && <span className="block text-blue-200/80 mt-0.5">{line2}</span>}
                 </div>
               </div>
             );

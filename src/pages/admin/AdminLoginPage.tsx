@@ -31,10 +31,10 @@ export const AdminLoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0b1626] flex flex-col justify-center items-center p-4 relative overflow-hidden font-sans select-none">
-      {/* Subtle Background Pattern */}
+    <div className="min-h-screen bg-gradient-to-br from-[#071B49] via-[#142B78] to-[#071B49] flex flex-col justify-center items-center p-4 relative overflow-hidden font-sans select-none">
+      {/* Subtle Architectural Grid Pattern */}
       <div
-        className="absolute inset-0 opacity-5 pointer-events-none"
+        className="absolute inset-0 opacity-8 pointer-events-none"
         style={{
           backgroundImage: `linear-gradient(#ffffff 1px, transparent 1px), linear-gradient(to right, #ffffff 1px, transparent 1px)`,
           backgroundSize: '40px 40px',
@@ -51,30 +51,30 @@ export const AdminLoginPage: React.FC = () => {
               className="h-12 sm:h-14 w-auto object-contain mx-auto"
             />
           </Link>
-          <p className="text-xs text-slate-400 font-mono tracking-wider uppercase mt-1">
+          <p className="text-xs text-blue-200 font-mono tracking-wider uppercase mt-1">
             Executive Content Management Portal · RC 1946874
           </p>
         </div>
 
-        {/* Login Card */}
-        <div className="bg-[#111927] border border-slate-800 rounded-xs p-7 sm:p-9 shadow-2xl backdrop-blur-md">
-          <div className="flex items-center gap-2 mb-6 pb-4 border-b border-slate-800">
-            <ShieldCheck size={20} weight="fill" className="text-[#eb2c1f]" />
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300">
+        {/* Crisp White Corporate Login Card */}
+        <div className="bg-white border border-[#DCE3EF] rounded-2xl p-7 sm:p-9 shadow-[0_24px_60px_rgba(4,18,51,0.45)]">
+          <div className="flex items-center gap-2 mb-6 pb-4 border-b border-[#E9EEF7]">
+            <ShieldCheck size={20} weight="fill" className="text-[#293FAD]" />
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#071B49]">
               OWASP Hardened Authentication
             </span>
           </div>
 
           {errorMessage && (
-            <div className="p-3.5 mb-5 bg-red-950/80 border border-red-800 rounded-xs flex items-center gap-2.5 text-xs text-red-200">
-              <WarningCircle size={18} weight="fill" className="shrink-0 text-red-400" />
+            <div className="p-3.5 mb-5 bg-red-50 border border-red-200 rounded-xl flex items-center gap-2.5 text-xs text-red-700">
+              <WarningCircle size={18} weight="fill" className="shrink-0 text-[#ED251D]" />
               <span>{errorMessage}</span>
             </div>
           )}
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+              <label className="block text-xs font-mono font-bold uppercase tracking-wider text-[#071B49] mb-1.5">
                 Admin Email Address
               </label>
               <div className="relative">
@@ -84,15 +84,15 @@ export const AdminLoginPage: React.FC = () => {
                   autoComplete="username"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full text-xs pl-10 pr-4 py-3 rounded-xs border border-slate-700 bg-[#0b1626] text-white focus:outline-none focus:border-[#eb2c1f]"
+                  className="w-full text-xs pl-10 pr-4 py-3 rounded-xl border border-[#DCE3EF] bg-[#F4F6FA] text-[#17233F] focus:bg-white focus:outline-none focus:border-[#293FAD] transition-colors"
                   placeholder="admin@topekconstruction.com"
                 />
-                <EnvelopeSimple size={18} className="absolute left-3.5 top-3.5 text-slate-500" />
+                <EnvelopeSimple size={18} className="absolute left-3.5 top-3 text-[#65718A]" />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-mono font-bold uppercase tracking-wider text-slate-300 mb-1.5">
+              <label className="block text-xs font-mono font-bold uppercase tracking-wider text-[#071B49] mb-1.5">
                 Secret Access Key / Password
               </label>
               <div className="relative">
@@ -102,14 +102,14 @@ export const AdminLoginPage: React.FC = () => {
                   autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full text-xs pl-10 pr-10 py-3 rounded-xs border border-slate-700 bg-[#0b1626] text-white focus:outline-none focus:border-[#eb2c1f]"
+                  className="w-full text-xs pl-10 pr-10 py-3 rounded-xl border border-[#DCE3EF] bg-[#F4F6FA] text-[#17233F] focus:bg-white focus:outline-none focus:border-[#293FAD] transition-colors"
                   placeholder="••••••••••••"
                 />
-                <LockKey size={18} className="absolute left-3.5 top-3.5 text-slate-500" />
+                <LockKey size={18} className="absolute left-3.5 top-3 text-[#65718A]" />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3.5 top-3.5 text-slate-500 hover:text-white cursor-pointer"
+                  className="absolute right-3.5 top-3 text-[#65718A] hover:text-[#071B49] cursor-pointer"
                   aria-label="Toggle password view"
                 >
                   {showPassword ? <EyeSlash size={18} /> : <Eye size={18} />}
@@ -121,7 +121,7 @@ export const AdminLoginPage: React.FC = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#eb2c1f] hover:bg-[#a00e19] text-white py-3.5 rounded-xs text-xs font-bold uppercase tracking-wider transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full bg-[#ED251D] hover:bg-[#C91D18] text-white py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors shadow-[0_10px_24px_rgba(237,37,29,0.28)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <span>{loading ? 'Authenticating Credentials...' : 'Sign In to Portal'}</span>
                 <ArrowRight size={15} weight="bold" />
@@ -129,10 +129,10 @@ export const AdminLoginPage: React.FC = () => {
             </div>
           </form>
 
-          <div className="mt-6 pt-5 border-t border-slate-800 text-center">
+          <div className="mt-6 pt-5 border-t border-[#E9EEF7] text-center">
             <Link
               to="/"
-              className="text-xs text-slate-400 hover:text-white transition-colors font-mono uppercase"
+              className="text-xs text-[#293FAD] hover:text-[#ED251D] transition-colors font-mono font-bold uppercase"
             >
               &larr; Return to Public Website
             </Link>
@@ -140,7 +140,7 @@ export const AdminLoginPage: React.FC = () => {
         </div>
 
         {/* Audit footer note */}
-        <p className="text-center text-[11px] text-slate-500 mt-6 font-mono">
+        <p className="text-center text-[11px] text-blue-200/75 mt-6 font-mono">
           Session activity is encrypted & logged in MongoDB audit logs.
         </p>
       </div>

@@ -51,11 +51,10 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 7. Mission & Vision with Capability Skill Bars */}
       <MissionVisionSection />
 
-      {/* 8. 11 Verified Projects Showcase (Ongoing vs Completed) */}
+      {/* 8. 11 Verified Projects Picture Gallery (Ongoing vs Completed) */}
       <ProjectsSection
         onImageClick={onImageClick}
         onProjectSelect={onProjectSelect}
-        limit={6}
       />
 
       {/* 9. Why Choose Us: Equipment Fleet & Safety Track Record */}
