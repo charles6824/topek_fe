@@ -71,10 +71,10 @@ export const COMPANY_INFO = {
   tagline: 'Building Africa. Engineering the World.',
   secondaryTagline: 'Delivering Globally with Indigenous Engineering Precision',
   address: '6 Fadeyi Street, Off Obafemi Awolowo Way, Ikeja, Lagos, Nigeria.',
-  phone: '+2348035371594',
-  phoneDisplay: '+234 803 537 1594',
+  phone: '+2348133797126',
+  phoneDisplay: '+234 813 379 7126',
   altPhone: '+234 701 307 4843',
-  email: 'topekconstructionlimited@gmail.com',
+  email: 'info@topekconstructionltd.com',
   website: 'www.topekengineering.com',
   social: {
     facebook: 'https://fb.me/TOPEKEngineering1',
@@ -107,7 +107,7 @@ export const COMPANY_INFO = {
     { label: 'Major Verified Projects', value: '11+' },
     { label: 'Integrated Divisions', value: '8' },
     { label: 'Safe Man-Hours (LTI-Free)', value: '750k+' },
-    { label: 'Construction and Heavy Equipment Units', value: '70+' },
+    { label: 'Construction and Heavy Equipment Units', value: '30+' },
     { label: 'Indigenous Ownership', value: '100%' },
   ]
 };

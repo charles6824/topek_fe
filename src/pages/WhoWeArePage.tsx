@@ -53,7 +53,7 @@ export const WhoWeArePage: React.FC<WhoWeArePageProps> = ({ onOpenContact }) => 
     {
       icon: <GearSix size={24} weight="duotone" />,
       title: 'Plant, Fleet & Logistics Yard',
-      desc: 'In-house preventive maintenance and rapid interstate mobilization for 70+ construction & heavy equipment units.'
+      desc: 'In-house preventive maintenance and rapid interstate mobilization for 30+ construction and heavy equipment units.'
     }
   ];
 
@@ -117,10 +117,10 @@ export const WhoWeArePage: React.FC<WhoWeArePageProps> = ({ onOpenContact }) => 
                   </div>
                   <div>
                     <h4 className="text-xs font-bold uppercase text-[#071B49] font-heading">
-                      70+ Construction &amp; Heavy Units
+                      30+ Construction &amp; Heavy Equipment Units
                     </h4>
                     <p className="text-xs text-[#65718A] mt-1 font-sans leading-relaxed">
-                      30+ owned heavy machines (CAT, Sany, IVECO &amp; Howo) ready for immediate site mobilization.
+                      Owned CAT, Sany, IVECO &amp; Howo heavy machines ready for immediate site mobilization.
                     </p>
                   </div>
                 </div>

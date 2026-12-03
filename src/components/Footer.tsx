@@ -92,7 +92,7 @@ export const Footer: React.FC = () => {
               <li>
                 <Link to="/equipment" className="text-xs text-blue-100/80 hover:text-white flex items-center gap-2 transition-colors group">
                   <CaretRight size={12} weight="bold" className="text-[#ED251D] group-hover:translate-x-1 transition-transform" />
-                  <span>Construction & Heavy Equipment (70+ Units)</span>
+                  <span>30+ Construction and Heavy Equipment Units</span>
                 </Link>
               </li>
               <li>

@@ -55,7 +55,7 @@ export const CareerPage: React.FC<CareerPageProps> = ({ onOpenContact }) => {
       location: 'Ikeja / Operational Yards',
       type: 'Full Time',
       experience: '5+ Years',
-      description: 'Manage mobilization, preventive maintenance schedules, and daily inspection logs for 70+ construction & heavy equipment units.'
+      description: 'Manage mobilization, preventive maintenance schedules, and daily inspection logs for 30+ construction and heavy equipment units.'
     }
   ];
 

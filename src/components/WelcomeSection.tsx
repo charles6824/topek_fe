@@ -36,7 +36,7 @@ export const WelcomeSection: React.FC<WelcomeSectionProps> = ({ onImageClick }) 
             </p>
 
             <p className="text-sm text-[#65718A] leading-relaxed font-sans">
-              Operating nationwide from head offices in Ikeja, Lagos, our in-house inventory of 70+ construction &amp; heavy equipment units — including 30+ owned heavy machines — and senior COREN-certified engineers enable turnkey mobilization without third-party rental delays.
+              Operating nationwide from head offices in Ikeja, Lagos, our in-house fleet of 30+ construction and heavy equipment units and senior COREN-certified engineers enable turnkey mobilization without third-party rental delays.
             </p>
 
             {/* Engineering Standards Grid */}

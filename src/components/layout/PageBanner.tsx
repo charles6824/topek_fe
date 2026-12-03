@@ -83,7 +83,7 @@ export const PageBanner: React.FC<PageBannerProps> = ({
     },
     {
       icon: <Truck size={26} weight="regular" />,
-      label: '70+ OWNED MACHINERY',
+      label: '30+ HEAVY EQUIPMENT UNITS',
       sublabel: 'Excavators, 100T Cranes, Lowbeds',
       link: '/equipment'
     },

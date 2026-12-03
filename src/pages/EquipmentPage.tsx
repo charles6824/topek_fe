@@ -63,10 +63,10 @@ export const EquipmentPage: React.FC<EquipmentPageProps> = ({ onOpenContact }) =
   return (
     <div className="bg-[#F4F6FA]">
       <PageBanner
-        title="70+ Construction & Heavy"
+        title="30+ Construction and Heavy"
         titleAccent="Equipment Units"
         badge="30+ OWNED HEAVY MACHINES · CAT · SANY · IVECO · HOWO"
-        subtitle="In-house inventory of 70+ construction and heavy equipment units — including 30+ owned heavy machines — enabling zero-delay mobilization nationwide."
+        subtitle="In-house inventory of 30+ construction and heavy equipment units — CAT, Sany, IVECO & Howo — enabling zero-delay mobilization nationwide."
         breadcrumbs={[
           { label: 'Company Overview', path: '/who-we-are' },
           { label: 'Equipment Fleet' }

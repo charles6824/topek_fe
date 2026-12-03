@@ -134,7 +134,7 @@ export const AdminEquipmentPage: React.FC = () => {
               Machinery & Fleet Manager
             </h1>
             <p className="text-xs text-[#65718A] mt-1">
-              70+ Construction & Heavy Equipment Units · 30+ Owned Heavy Machines (CAT, Sany, IVECO & Howo Fleet)
+              30+ Construction and Heavy Equipment Units · CAT, Sany, IVECO &amp; Howo Fleet
             </p>
           </div>
 

@@ -132,7 +132,7 @@ export const AdminDashboardPage: React.FC = () => {
               {stats.equipmentCount}
             </div>
             <p className="mt-2 text-[11px] font-semibold text-[#65718A]">
-              70+ Construction & Heavy Equipment Units
+              30+ Construction and Heavy Equipment Units
             </p>
           </div>
 

@@ -30,7 +30,7 @@ export const WhyChooseUs: React.FC = () => {
               </div>
               <div>
                 <h3 className="text-sm sm:text-base font-bold text-[#071B49] group-hover:text-[#293FAD] transition-colors font-heading uppercase mb-1">
-                  70+ Construction & Heavy Equipment Fleet Units
+                  30+ Construction and Heavy Equipment Units
                 </h3>
                 <p className="text-xs text-[#65718A] leading-relaxed font-sans">
                   Zero dependence on rental bottlenecks. Our owned inventory includes CAT 330D excavators, Sany cranes, IVECO & Howo multi-axle haulage, and automated concrete batching plants.
