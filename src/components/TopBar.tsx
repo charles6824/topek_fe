@@ -1,5 +1,4 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import {
   MapPin,
   Phone,
@@ -7,8 +6,7 @@ import {
   FacebookLogo,
   LinkedinLogo,
   XLogo,
-  CaretDown,
-  UserGear
+  CaretDown
 } from '@phosphor-icons/react';
 import { COMPANY_INFO } from '../data/topekData';
 
@@ -86,15 +84,6 @@ export const TopBar: React.FC<TopBarProps> = () => {
               <span>EN</span>
               <CaretDown size={11} weight="bold" />
             </div>
-
-            {/* Subtle Admin Link */}
-            <Link
-              to="/admin/login"
-              title="Admin CMS Portal"
-              className="opacity-40 hover:opacity-100 transition-opacity ml-1"
-            >
-              <UserGear size={13} weight="bold" />
-            </Link>
           </div>
         </div>
       </div>
