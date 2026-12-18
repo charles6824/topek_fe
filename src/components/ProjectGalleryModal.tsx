@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { X, CaretLeft, CaretRight, MapPin, CalendarBlank, Buildings, ArrowRight } from '@phosphor-icons/react';
 import type { ProjectItem } from '../data/topekData';
 
@@ -14,6 +14,7 @@ export const ProjectGalleryModal: React.FC<ProjectGalleryModalProps> = ({
   onRequestQuote
 }) => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const thumbRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const images = project
     ? Array.from(new Set([project.image, ...(project.galleryImages || [])].filter(Boolean)))
@@ -22,6 +23,14 @@ export const ProjectGalleryModal: React.FC<ProjectGalleryModalProps> = ({
   useEffect(() => {
     setActiveIndex(0);
   }, [project?.id]);
+
+  useEffect(() => {
+    thumbRefs.current[activeIndex]?.scrollIntoView({
+      behavior: 'smooth',
+      inline: 'center',
+      block: 'nearest',
+    });
+  }, [activeIndex, project?.id]);
 
   useEffect(() => {
     if (!project) return;
@@ -122,6 +131,9 @@ export const ProjectGalleryModal: React.FC<ProjectGalleryModalProps> = ({
             {images.map((img, idx) => (
               <button
                 key={idx}
+                ref={(el) => {
+                  thumbRefs.current[idx] = el;
+                }}
                 onClick={() => setActiveIndex(idx)}
                 className={`relative w-20 h-14 rounded-xs overflow-hidden shrink-0 border-2 transition-all cursor-pointer ${
                   idx === activeIndex
@@ -129,7 +141,7 @@ export const ProjectGalleryModal: React.FC<ProjectGalleryModalProps> = ({
                     : 'border-transparent opacity-55 hover:opacity-90'
                 }`}
               >
-                <img src={img} alt={`Thumbnail ${idx + 1}`} className="w-full h-full object-cover" />
+                <img src={img} alt={`Thumbnail ${idx + 1}`} loading="lazy" className="w-full h-full object-cover" />
               </button>
             ))}
           </div>

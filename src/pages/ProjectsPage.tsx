@@ -44,6 +44,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
     { key: 'lagos', label: 'Lagos State', count: projectsList.filter((p) => p.location.toLowerCase().includes('lagos')).length },
     { key: 'ogun', label: 'Ogun State', count: projectsList.filter((p) => p.location.toLowerCase().includes('ogun')).length },
     { key: 'kogi', label: 'Kogi State', count: projectsList.filter((p) => p.location.toLowerCase().includes('kogi')).length },
+    { key: 'kano', label: 'Kano State', count: projectsList.filter((p) => p.location.toLowerCase().includes('kano')).length },
+    { key: 'abia', label: 'Abia State', count: projectsList.filter((p) => p.location.toLowerCase().includes('abia')).length },
     { key: 'sokoto', label: 'Sokoto State', count: projectsList.filter((p) => p.location.toLowerCase().includes('sokoto')).length },
   ];
 
@@ -60,12 +62,12 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   return (
     <div className="bg-[#F4F6FA]">
       <PageBanner
-        title="11 Verified Landmark Projects &"
+        title={`${projectsList.length} Verified Landmark Projects &`}
         titleAccent="National Capital Portfolio"
         badge="NIGERIAN INFRASTRUCTURE TRACK RECORD"
         subtitle="Delivering cross-country natural gas pipelines, heavy reinforced foundations, industrial warehouses, and campus landmarks for blue-chip operators."
-        breadcrumbs={[{ label: 'All 11 Verified Projects' }]}
-        bgImage="/assets/projects/bua-prms-phase2.jpg"
+        breadcrumbs={[{ label: `All ${projectsList.length} Verified Projects` }]}
+        bgImage="/assets/projects/gallery/09-bua-cement/01.jpg"
       />
 
       {/* Flagship Case Study Spotlight */}

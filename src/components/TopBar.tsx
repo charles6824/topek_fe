@@ -5,6 +5,7 @@ import {
   EnvelopeSimple,
   FacebookLogo,
   LinkedinLogo,
+  InstagramLogo,
   XLogo,
   CaretDown
 } from '@phosphor-icons/react';
@@ -67,7 +68,16 @@ export const TopBar: React.FC<TopBarProps> = () => {
                 <LinkedinLogo size={15} weight="fill" />
               </a>
               <a
-                href="https://x.com"
+                href={COMPANY_INFO.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="hover:text-white transition-colors"
+              >
+                <InstagramLogo size={15} weight="fill" />
+              </a>
+              <a
+                href={COMPANY_INFO.social.x}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X Twitter"

@@ -7,7 +7,11 @@ import {
   Globe,
   CaretRight,
   ShieldCheck,
-  LockKey
+  LockKey,
+  FacebookLogo,
+  LinkedinLogo,
+  InstagramLogo,
+  XLogo
 } from '@phosphor-icons/react';
 import { COMPANY_INFO, DIVISIONS } from '../data/topekData';
 
@@ -39,6 +43,45 @@ export const Footer: React.FC = () => {
 
             <div className="pt-2 text-xs text-blue-100/75 font-medium font-mono">
               <span className="text-white font-semibold">Corridors:</span> Lagos · Abuja · Northern Industrial Belt · Niger Delta
+            </div>
+
+            <div className="flex items-center gap-2.5 pt-2">
+              <a
+                href={COMPANY_INFO.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TOPEK LinkedIn"
+                className="w-8 h-8 rounded-lg bg-[#142B78]/80 hover:bg-[#ED251D] border border-white/15 flex items-center justify-center text-white transition-colors"
+              >
+                <LinkedinLogo size={15} weight="fill" />
+              </a>
+              <a
+                href={COMPANY_INFO.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TOPEK Facebook"
+                className="w-8 h-8 rounded-lg bg-[#142B78]/80 hover:bg-[#ED251D] border border-white/15 flex items-center justify-center text-white transition-colors"
+              >
+                <FacebookLogo size={15} weight="fill" />
+              </a>
+              <a
+                href={COMPANY_INFO.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TOPEK Instagram"
+                className="w-8 h-8 rounded-lg bg-[#142B78]/80 hover:bg-[#ED251D] border border-white/15 flex items-center justify-center text-white transition-colors"
+              >
+                <InstagramLogo size={15} weight="fill" />
+              </a>
+              <a
+                href={COMPANY_INFO.social.x}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TOPEK X"
+                className="w-8 h-8 rounded-lg bg-[#142B78]/80 hover:bg-[#ED251D] border border-white/15 flex items-center justify-center text-white transition-colors"
+              >
+                <XLogo size={15} weight="bold" />
+              </a>
             </div>
           </div>
 

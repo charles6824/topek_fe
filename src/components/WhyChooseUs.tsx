@@ -90,7 +90,7 @@ export const WhyChooseUs: React.FC = () => {
                     Ardagh Glass Packaging Heavy Warehouse & Generator Plinth
                   </h4>
                   <p className="text-xs text-blue-100/85 leading-relaxed">
-                    Heavy structural steel erection, precision high-mass generator vibration dampening foundations, and 5,000 m² heavy duty industrial floor slab in Ikeja, Lagos.
+                    Heavy structural steel erection, precision high-mass generator vibration dampening foundations, and 5,000 m² heavy duty industrial floor slab in Aba, Abia State.
                   </p>
                 </div>
               </div>

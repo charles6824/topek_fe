@@ -72,14 +72,16 @@ export const AdminProjectsPage: React.FC = () => {
           return;
         }
 
-        // Check if DB matches our latest curated portfolio (titles, years, images)
+        // Check if DB matches our latest curated portfolio (titles, years, images, gallery counts)
         const dbMatchesCurrent = staticList.every((sp) =>
           dbList.some(
             (dp) =>
               dp.title === sp.title &&
+              dp.location === sp.location &&
               dp.mainImage === sp.mainImage &&
               dp.year === sp.year &&
-              dp.status === sp.status
+              dp.status === sp.status &&
+              (dp.galleryImages?.length || 0) === sp.galleryImages.length
           )
         );
         setNeedsSync(!dbMatchesCurrent);
